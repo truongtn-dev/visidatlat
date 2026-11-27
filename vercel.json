@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/api/orcax-tts/route.ts": {
+      "maxDuration": 300
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "networkLastUpdated": "09/03/2026"
+  },
+  "hospitals": [
+    {
+      "id": "visi-thu-duc",
+      "name": "Bệnh viện Mắt VISI (Thủ Đức - TP. Hồ Chí Minh)",
+      "address": "Số 139 Hoàng Diệu 2, Phường Linh Xuân, TP. Hồ Chí Minh",
+      "hotline": "0903 017 987",
+      "website": "https://www.visimedicalgroup.com/"
+    },
+    {
+      "id": "song-tien-ben-tre",
+      "name": "Bệnh viện Mắt Sông Tiền - Bến Tre",
+      "address": "Lô B, Trung tâm TMDV Hưng Phú, KĐT Hưng Phú, Đường Nguyễn Thị Định, KP2, Phường Phú Tân, tỉnh Vĩnh Long",
+      "hotline": "0832 171 171",
+      "website": "https://www.matsongtienbentre.com/"
+    },
+    {
+      "id": "sai-gon-da-lat",
+      "name": "Bệnh viện Mắt Sài Gòn Đà Lạt",
+      "address": "64 Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+      "hotline": "0856 149 149",
+      "website": "https://matsaigondalat.com/"
+    },
+    {
+      "id": "hoa-lu",
+      "name": "Bệnh viện Mắt Hoa Lư",
+      "address": "153 - 161 Lê Đại Hành, phường Hoa Lư, tỉnh Ninh Bình",
+      "hotline": "0878 135 135",
+      "website": "https://mathoalu.com/"
+    },
+    {
+      "id": "visi-soc-trang",
+      "name": "Bệnh viện Mắt VISI Sóc Trăng",
+      "address": "Số 335 Phú Lợi, Khóm 3, Phường Phú Lợi, TP. Cần Thơ",
+      "hotline": "0946 499 944",
+      "website": "https://www.matvisisoctrang.com/"
+    }
+  ],
+  "domainHints": [
+    "mat",
+    "nhan khoa",
+    "thi luc",
+    "phau thuat",
+    "khuc xa",
+    "glaucoma",
+    "phaco",
+    "vo ng mac",
+    "lasic",
+    "lasik",
+    "visi",
+    "benh vien",
+    "dat lich",
+    "kham"
+  ],
+  "emergencyHints": [
+    "mat thi luc dot ngot",
+    "chan thuong mat",
+    "hoa chat vao mat",
+    "dau mat du doi",
+    "nhuc mat du doi"
+  ],
+  "cards": [
+    {
+      "id": "visi-network",
+      "title": "Hệ thống bệnh viện VISI",
+      "triggers": [
+        "visi",
+        "medical group",
+        "he thong",
+        "co so",
+        "benh vien",
+        "chi nhanh"
+      ],
+      "summary": "Tập đoàn Y khoa VISI hiện có 5 bệnh viện thành viên đang hiển thị chính thức.",
+      "details": [
+        "1. Bệnh viện Mắt VISI (Thủ Đức - TP. Hồ Chí Minh) - Số 139 Hoàng Diệu 2, Phường Linh Xuân, TP. Hồ Chí Minh. Hotline: 0903 017 987.",
+        "2. Bệnh viện Mắt Sông Tiền - Bến Tre - Lô B, Trung tâm TMDV Hưng Phú, KĐT Hưng Phú, Đường Nguyễn Thị Định, KP2, Phường Phú Tân, tỉnh Vĩnh Long. Hotline: 0832 171 171.",
+        "3. Bệnh viện Mắt Sài Gòn Đà Lạt - 64 Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng. Hotline: 0856 149 149.",
+        "4. Bệnh viện Mắt Hoa Lư - 153 - 161 Lê Đại Hành, phường Hoa Lư, tỉnh Ninh Bình. Hotline: 0878 135 135.",
+        "5. Bệnh viện Mắt VISI Sóc Trăng - Số 335 Phú Lợi, Khóm 3, Phường Phú Lợi, TP. Cần Thơ. Hotline: 0946 499 944."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ],
+      "referenceUrls": [
+        "https://www.visimedicalgroup.com/system/he-thong-benh-vien"
+      ]
+    },
+    {
+      "id": "cataract",
+      "title": "Đục thủy tinh thể (cườm khô)",
+      "triggers": [
+        "duc thuy tinh the",
+        "cuom kho",
+        "phaco",
+        "cataract",
+        "mo mat",
+        "nhin mo"
+      ],
+      "summary": "Đục thủy tinh thể thường gây nhìn mờ tăng dần, chói sáng, nhìn đôi một mắt và giảm chất lượng thị giác.",
+      "details": [
+        "Điều trị phổ biến là phẫu thuật Phaco thay thủy tinh thể nhân tạo khi thị lực ảnh hưởng sinh hoạt.",
+        "Người bệnh nên khám đầy đủ giác mạc, võng mạc, đáy mắt trước mổ để tiên lượng thị lực sau mổ.",
+        "Sau mổ cần tuân thủ thuốc nhỏ mắt, giữ vệ sinh mắt và tái khám đúng hẹn."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "phaco-pain",
+      "title": "Mổ Phaco có đau không?",
+      "triggers": [
+        "mo phaco co dau khong",
+        "phaco co dau khong",
+        "mo duc thuy tinh the co dau khong",
+        "phau thuat phaco co dau"
+      ],
+      "summary": "Phẫu thuật Phaco thường không đau nhiều vì mắt được gây tê tại chỗ; đa số người bệnh chỉ cảm giác cộm nhẹ hoặc chói sáng trong và sau mổ.",
+      "details": [
+        "Trong lúc mổ, bác sĩ gây tê nên bạn thường không thấy đau rõ, chỉ có cảm giác chạm nhẹ hoặc hơi tức mắt.",
+        "Sau mổ 1 - 2 ngày đầu có thể cộm, chảy nước mắt nhẹ, hơi xốn hoặc nhạy sáng; các triệu chứng này thường giảm dần.",
+        "Nếu đau tăng nhiều, đỏ mắt nhiều, nhìn mờ hơn hoặc buồn nôn, cần tái khám ngay để loại trừ biến chứng."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "glaucoma",
+      "title": "Tăng nhãn áp (glaucoma, cườm nước)",
+      "triggers": [
+        "glaucoma",
+        "tang nhan ap",
+        "cuom nuoc",
+        "dau nhuc mat",
+        "quang den"
+      ],
+      "summary": "Glaucoma có thể âm thầm làm tổn thương thần kinh thị giác, nguy cơ mất thị lực không hồi phục nếu phát hiện muộn.",
+      "details": [
+        "Dấu hiệu cảnh báo: đau nhức mắt, nhìn mờ, quầng xanh đỏ quanh đèn, buồn nôn trong cơn cấp.",
+        "Nhóm nguy cơ cao: trên 40 tuổi, tiền sử gia đình glaucoma, cận thị nặng, dùng corticoid kéo dài.",
+        "Điều trị có thể gồm thuốc hạ nhãn áp, laser hoặc phẫu thuật tùy giai đoạn."
+      ],
+      "caution": "Nếu nghi cơn glaucoma cấp, cần đi khám mắt khẩn trong ngày.",
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "refractive-error",
+      "title": "Tật khúc xạ (cận, viễn, loạn)",
+      "triggers": [
+        "can thi",
+        "vien thi",
+        "loan thi",
+        "tat khuc xa",
+        "do kinh",
+        "mat kinh"
+      ],
+      "summary": "Tật khúc xạ gây nhìn mờ do ánh sáng hội tụ sai trên võng mạc; có thể chỉnh bằng kính, kính áp tròng hoặc phẫu thuật khúc xạ.",
+      "details": [
+        "Nên đo khúc xạ và khám mắt định kỳ để cập nhật số kính chính xác.",
+        "Với trẻ em, việc đeo kính đúng số rất quan trọng để phòng nhược thị.",
+        "Phẫu thuật khúc xạ (LASIK/Femto/SMILE/Phakic) cần sàng lọc giác mạc và chỉ định bác sĩ."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "lasik-precheck",
+      "title": "Tư vấn phẫu thuật cận",
+      "triggers": [
+        "lasik",
+        "femto",
+        "smile",
+        "phakic",
+        "mo can",
+        "phau thuat can"
+      ],
+      "summary": "Không phải ai cận thị cũng mổ được ngay; cần đánh giá độ dày giác mạc, bản đồ giác mạc, khô mắt và độ ổn định khúc xạ.",
+      "details": [
+        "Ngưng kính áp tròng theo hướng dẫn trước ngày khám sàng lọc.",
+        "Báo với bác sĩ nếu có bệnh tự miễn, đái tháo đường hoặc đang mang thai/cho con bú.",
+        "Sau mổ cần tái khám đúng hẹn và hạn chế dụi mắt trong giai đoạn đầu."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "diabetic-retina",
+      "title": "Bệnh võng mạc do đái tháo đường",
+      "triggers": [
+        "dai thao duong",
+        "vong mac",
+        "day mat",
+        "xuat huyet",
+        "mach mau mat"
+      ],
+      "summary": "Đái tháo đường có thể gây tổn thương võng mạc âm thầm; người bệnh có thể mờ mắt muộn mới phát hiện.",
+      "details": [
+        "Nên khám đáy mắt định kỳ theo hẹn, kể cả khi chưa có triệu chứng.",
+        "Kiểm soát đường huyết, huyết áp, mỡ máu giúp giảm nguy cơ tiến triển.",
+        "Điều trị có thể gồm laser, tiêm nội nhãn hoặc phẫu thuật dịch kính võng mạc tùy tổn thương."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "dry-eye",
+      "title": "Khô mắt",
+      "triggers": ["kho mat", "cay mat", "xot mat", "man hinh", "nho nuoc mat"],
+      "summary": "Khô mắt thường gặp ở người dùng màn hình nhiều, môi trường điều hòa, hoặc sau phẫu thuật khúc xạ.",
+      "details": [
+        "Áp dụng quy tắc 20-20-20 khi làm việc màn hình: mỗi 20 phút nhìn xa 20 feet trong 20 giây.",
+        "Chớp mắt chủ động và dùng nước mắt nhân tạo theo hướng dẫn bác sĩ.",
+        "Nếu cộm xốn, đỏ kéo dài hoặc nhìn mờ dao động, nên khám chuyên khoa mắt."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "children-eye",
+      "title": "Khám mắt trẻ em",
+      "triggers": [
+        "tre em",
+        "nhuoc thi",
+        "lech truc",
+        "le mat",
+        "tre can",
+        "hoc duong"
+      ],
+      "summary": "Trẻ em cần khám mắt định kỳ để phát hiện sớm tật khúc xạ, nhược thị, lác và các bất thường thị giác.",
+      "details": [
+        "Trẻ nheo mắt, nghiêng đầu, ngồi sát màn hình hoặc học sa sút cần được kiểm tra sớm.",
+        "Đeo kính đúng số và tái khám đúng lịch giúp tối ưu phát triển thị lực.",
+        "Không tự mua kính theo cảm tính vì có thể làm chậm tiến triển điều trị."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    },
+    {
+      "id": "booking",
+      "title": "Đặt lịch khám VISI",
+      "triggers": ["dat lich", "hen kham", "booking", "lich kham", "tu van"],
+      "summary": "Bạn có thể đặt lịch qua website để được xác nhận lịch hẹn phù hợp và chuẩn bị hồ sơ trước khi đến khám.",
+      "details": [
+        "Chuẩn bị thông tin triệu chứng, thời gian xuất hiện và tiền sử bệnh mắt nếu có.",
+        "Nếu đang dùng thuốc mắt hoặc có toa cũ, nên mang theo khi khám.",
+        "Trong tình huống khẩn (đau nhức dữ dội, giảm thị lực đột ngột), ưu tiên đi khám cấp cứu ngay."
+      ],
+      "referenceHospitalIds": [
+        "visi-thu-duc",
+        "song-tien-ben-tre",
+        "sai-gon-da-lat",
+        "hoa-lu",
+        "visi-soc-trang"
+      ]
+    }
+  ]
+}

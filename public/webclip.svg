@@ -1,0 +1,18 @@
+<svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="256" height="256" fill="white"/>
+  <g transform="translate(32, 32) scale(4)">
+    <defs>
+      <linearGradient id="vPrimaryWC" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#1e3a8a"></stop>
+        <stop offset="1" stop-color="#3b82f6"></stop>
+      </linearGradient>
+      <linearGradient id="vSecondaryWC" x1="48" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#60a5fa"></stop>
+        <stop offset="1" stop-color="#2563eb"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M10 12 L24 38 L38 12" stroke="url(#vPrimaryWC)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M6 24 Q 24 8 42 24" stroke="url(#vSecondaryWC)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"></path>
+    <circle cx="24" cy="20" r="4.5" fill="#1e40af"></circle>
+  </g>
+</svg>

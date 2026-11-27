@@ -1,0 +1,5 @@
+# Python deps for TTS / normalization scripts (run from repo root).
+# pip install -r scripts/requirements-audio.txt
+
+edge-tts>=6.1.0
+sea-g2p>=0.7.3

@@ -1,0 +1,53 @@
+{
+  "imageDir": "images/benh-ly",
+  "examples": [
+    {
+      "file": "benh-viem-ket-mac-duoc-biet-den-voi-ten-goi-la-dau-mat-do-.jpg",
+      "captionVi": "Minh họa giáo dục: viêm kết mạc / mắt đỏ thường gặp — so sánh độ đỏ, tiết dịch (không chẩn đoán theo tên file)."
+    },
+    {
+      "file": "viem-loet-giac-mac.jpg",
+      "captionVi": "Minh họa: tổn thương/loét giác mạc có thể gợi ý qua đục bề mặt, quầng đỏ (tham chiếu)."
+    },
+    {
+      "file": "viem-mang-bo-dao.jpg",
+      "captionVi": "Minh họa: viêm màng bồ đào — thường khó chẩn đoán hết từ selfie; chỉ so sánh dấu hiệu ngoài."
+    },
+    {
+      "file": "kho-mat.jpg",
+      "captionVi": "Minh họa: khô mắt — đỏ nhẹ bờ mi, mỏi (thường gặp dùng màn hình)."
+    },
+    {
+      "file": "leo-mat.jpg",
+      "captionVi": "Minh họa: lẹo/chắp mi mắt — sưng cục bộ bờ mi."
+    },
+    {
+      "file": "lac-mat.jpg",
+      "captionVi": "Minh họa: lác / lệch trục nhìn (strabismus)."
+    },
+    {
+      "file": "mat-nhuoc-thi.jpg",
+      "captionVi": "Minh họa: nhược thị — thường cần đo thị lực; ảnh chỉ gợi ý kèm lác/che mắt."
+    },
+    {
+      "file": "benh-duc-thuy-tinh-the.jpeg",
+      "captionVi": "Minh họa: đục thủy tinh thể — đục trong vùng đồng tử (khác đục chỉ giác mạc)."
+    },
+    {
+      "file": "benh-tang-nhan-ap.jpg",
+      "captionVi": "Minh họa: gợi ý glôcôm/tăng nhãn áp — selfie không đo được nhãn áp; cảnh giác khi đỏ, mờ, đau."
+    },
+    {
+      "file": "thoai-hoa-diem-vang.jpg",
+      "captionVi": "Minh họa: thoái hóa điểm vàng (AMD) — nhiều trường hợp cần soi đáy mắt, ảnh ngoài hạn chế."
+    },
+    {
+      "file": "benh_vong_mac_mac_tieu_duong.jpg",
+      "captionVi": "Minh họa: biến chứng võng mạc tiểu đường — đánh giá đầy đủ cần nội soi võng mạc."
+    },
+    {
+      "file": "bong-rach-vong-mac.jpg",
+      "captionVi": "Minh họa: cấp cứu võng mạc (bong/rách) — nhấn mạnh triệu chứng + khám ngay nếu nghi ngờ."
+    }
+  ]
+}
