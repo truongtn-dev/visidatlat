@@ -714,11 +714,26 @@ export default function ExperienceImmersiveOutdoor({
   const [devCoords, setDevCoords] = useState<{ yaw: number; pitch: number } | null>(null);
   const devCoordsEnabledRef = useRef(false);
 
+  /** `?pick=1` — bấm vào ảnh để lấy toạ độ điểm chạm vừa chọn. */
+  const [pickMode, setPickMode] = useState(false);
+  const [pickedCoords, setPickedCoords] = useState<{
+    sceneId: string;
+    yaw: number;
+    pitch: number;
+  } | null>(null);
+  /** Giữ cú bấm để bỏ qua click phát sinh sau thao tác kéo ảnh. */
+  const pointerDownRef = useRef<{ x: number; y: number } | null>(null);
+  const pickModeRef = useRef(false);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const on = new URLSearchParams(window.location.search).get("devcoords") === "1";
+    const params = new URLSearchParams(window.location.search);
+    const on = params.get("devcoords") === "1";
     devCoordsEnabledRef.current = on;
     if (!on) setDevCoords(null);
+    const picking = params.get("pick") === "1";
+    pickModeRef.current = picking;
+    setPickMode(picking);
   }, []);
 
   useEffect(() => {
@@ -1256,6 +1271,42 @@ export default function ExperienceImmersiveOutdoor({
       updateSpotCardPosition(viewer),
     );
 
+    /**
+     * Chế độ chọn điểm chạm (`?pick=1`): click vào ảnh → đổi toạ độ màn hình sang
+     * spherical (yaw/pitch) và hiện ra để copy vào bảng `SCENE_EXITS`.
+     * Bỏ qua khi người dùng vừa kéo ảnh (di chuyển > 6px).
+     */
+    const onPointerDown = (e: PointerEvent) => {
+      pointerDownRef.current = { x: e.clientX, y: e.clientY };
+    };
+    const onClickPick = (e: MouseEvent) => {
+      if (!pickModeRef.current) return;
+      const down = pointerDownRef.current;
+      pointerDownRef.current = null;
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+
+      const stage = stageRef.current;
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+
+      const dataHelper = (viewer as any).dataHelper;
+      const pos = dataHelper?.viewerCoordsToSphericalCoords?.({ x, y });
+      if (!pos) return;
+      const radToDeg = (r: number) => (r * 180) / Math.PI;
+      setPickedCoords({
+        sceneId: activeSceneIdRef.current,
+        yaw: +((((radToDeg(pos.yaw) % 360) + 360) % 360).toFixed(2)),
+        pitch: +(Math.max(-90, Math.min(90, radToDeg(pos.pitch))).toFixed(2)),
+      });
+    };
+
+    const stageEl = stageRef.current;
+    stageEl?.addEventListener("pointerdown", onPointerDown);
+    stageEl?.addEventListener("click", onClickPick);
+
     markersPlugin?.addEventListener?.("select-marker", (event: any) => {
       if (event?.marker?.id) openSpot(event.marker.id, viewer, true, true);
     });
@@ -1273,6 +1324,8 @@ export default function ExperienceImmersiveOutdoor({
         "position-updated",
         onPositionUpdated,
       );
+      stageEl?.removeEventListener("pointerdown", onPointerDown);
+      stageEl?.removeEventListener("click", onClickPick);
       stopAudio();
       initialSceneFromUrlAppliedRef.current = false;
       viewer.destroy();
@@ -1387,6 +1440,75 @@ export default function ExperienceImmersiveOutdoor({
               }}
             >
               {`scene: ${activeSceneId}\nyaw:   ${devCoords.yaw.toFixed(2)}\npitch: ${devCoords.pitch.toFixed(2)}`}
+            </div>
+          )}
+          {pickMode && (
+            <div
+              style={{
+                position: "absolute",
+                left: 12,
+                bottom: 12,
+                zIndex: 41,
+                maxWidth: 420,
+                padding: "10px 14px",
+                borderRadius: 10,
+                background: "rgba(15,23,42,0.94)",
+                color: "#f8fafc",
+                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                fontSize: 12,
+                lineHeight: 1.7,
+              }}
+            >
+              {pickedCoords ? (
+                <>
+                  <div style={{ color: "#86efac", marginBottom: 4 }}>
+                    Đã chọn — copy dòng dưới vào SCENE_EXITS:
+                  </div>
+                  <div
+                    style={{
+                      userSelect: "all",
+                      background: "rgba(255,255,255,0.1)",
+                      padding: "6px 8px",
+                      borderRadius: 6,
+                      marginBottom: 6,
+                    }}
+                  >
+                    {`{ to: "<canh-dich>", yaw: ${pickedCoords.yaw}, pitch: ${pickedCoords.pitch} },`}
+                  </div>
+                  <div style={{ opacity: 0.75, marginBottom: 6 }}>
+                    {`cảnh: ${pickedCoords.sceneId} · yaw ${pickedCoords.yaw} · pitch ${pickedCoords.pitch}`}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const text = `{ to: "<canh-dich>", yaw: ${pickedCoords.yaw}, pitch: ${pickedCoords.pitch} },`;
+                      void navigator.clipboard?.writeText(text);
+                    }}
+                    style={{
+                      cursor: "pointer",
+                      padding: "4px 10px",
+                      borderRadius: 6,
+                      border: "1px solid rgba(255,255,255,0.3)",
+                      background: "rgba(255,255,255,0.12)",
+                      color: "#f8fafc",
+                      fontFamily: "inherit",
+                      fontSize: 12,
+                    }}
+                  >
+                    Copy
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div style={{ color: "#fde68a", marginBottom: 2 }}>
+                    CHẾ ĐỘ CHỌN ĐIỂM CHẠM
+                  </div>
+                  <div style={{ opacity: 0.8 }}>
+                    Bấm vào đúng vị trí cửa / lối đi trên ảnh để lấy yaw · pitch.
+                    Kéo ảnh vẫn dùng được, không bị tính là chọn.
+                  </div>
+                </>
+              )}
             </div>
           )}
           {activeSpotId && (
