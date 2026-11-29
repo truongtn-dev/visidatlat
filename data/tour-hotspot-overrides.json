@@ -1,0 +1,1108 @@
+{
+  "_readme": [
+    "Toạ độ điểm chạm canh tay cho tour 360 Đà Lạt.",
+    "Key: '<cảnh-đang-đứng>|<cảnh-đích>' — ghi đè yaw/pitch mặc định trong SCENE_EXITS.",
+    "File này được cập nhật tự động khi bấm đặt chấm ở chế độ ?edit=1 (chỉ chạy npm run dev).",
+    "Đổi đích/thêm/xoá chấm lưu vào '_exits'. Xoá một key để quay lại toạ độ mặc định."
+  ],
+  "_exits": {
+    "porch": [
+      "outsideMainLobby",
+      "insideOpticalDesk"
+    ],
+    "outdoor": [
+      "porch",
+      "outsideB2",
+      "outsideMainLobby"
+    ],
+    "insideOpticalDesk": [
+      "opticalEquipment",
+      "opticalEquipment"
+    ],
+    "opticalEquipment": [
+      "porch",
+      "outdoor"
+    ],
+    "outsideMainLobby": [
+      "checkinDesk",
+      "checkinDesk",
+      "outdoor",
+      "waitingArea",
+      "waitingArea",
+      "emergencyArea",
+      "elevatorFloor1",
+      "insidePharmacy"
+    ],
+    "checkinDesk": [
+      "insidePharmacy",
+      "insidePharmacy",
+      "waitingArea",
+      "emergencyArea",
+      "elevatorFloor1"
+    ],
+    "waitingArea": [
+      "emergencyArea",
+      "checkinDesk"
+    ],
+    "emergencyArea": [
+      "waitingArea",
+      "checkinDesk"
+    ],
+    "elevatorFloor1": [
+      "checkinDesk",
+      "elevatorFloor2",
+      "elevatorFloor2",
+      "elevatorB2",
+      "elevatorFloor4",
+      "elevatorFloor3",
+      "elevatorB1"
+    ],
+    "elevatorFloor2": [
+      "elevatorFloor1",
+      "elevatorFloor3",
+      "elevatorFloor1",
+      "elevatorFloor3",
+      "elevatorB2",
+      "elevatorB1",
+      "outdoor"
+    ],
+    "elevatorFloor3": [
+      "elevatorFloor2",
+      "lobbyFloor3",
+      "elevatorFloor4",
+      "elevatorB2",
+      "elevatorB1",
+      "elevatorFloor1"
+    ],
+    "lobbyFloor3": [
+      "elevatorFloor3",
+      "lobbyFloor3Center",
+      "outsideLab",
+      "patientRoom1",
+      "patientRoom2",
+      "checkinDeskFloor3"
+    ],
+    "lobbyFloor3Center": [
+      "elevatorFloor3",
+      "patientRoom1",
+      "checkinDeskFloor3",
+      "outsideLab",
+      "lobbyFloor3",
+      "restroomFloor3",
+      "patientRoom3",
+      "patientRoom2"
+    ],
+    "patientRoom1": [
+      "insidePatientRoom1",
+      "insidePatientRoom1",
+      "patientRoom2",
+      "patientRoom2",
+      "patientRoom3",
+      "checkinDeskFloor3",
+      "lobbyFloor3Center",
+      "outsideLab"
+    ],
+    "patientRoom1Equipment": [
+      "insidePatientRoom1",
+      "patientRoom1"
+    ],
+    "patientRoom2": [
+      "insidePatientRoom2",
+      "insidePatientRoom2",
+      "lobbyFloor3Center",
+      "patientRoom3",
+      "restroomFloor3"
+    ],
+    "insidePatientRoom2": [
+      "patientRoom2"
+    ],
+    "restroomFloor3": [
+      "patientRoom3",
+      "patientRoom3",
+      "lobbyFloor3Center"
+    ],
+    "patientRoom3": [
+      "restroomFloor3",
+      "insidePatientRoom3",
+      "lobbyFloor3Center"
+    ],
+    "insidePatientRoom3": [
+      "patientRoom3"
+    ],
+    "checkinDeskFloor3": [
+      "insidePatientRoom3",
+      "outsideLab",
+      "lobbyFloor3Center",
+      "elevatorFloor3",
+      "patientRoom1",
+      "patientRoom2"
+    ],
+    "outsideLab": [
+      "insideLab",
+      "insideLab",
+      "lobbyFloor3Center",
+      "checkinDeskFloor3",
+      "elevatorFloor3"
+    ],
+    "labEquipment": [
+      "insideLab",
+      "insideLab"
+    ],
+    "elevatorFloor4": [
+      "elevatorFloor1",
+      "lobbyFloor4",
+      "elevatorFloor3",
+      "elevatorFloor2",
+      "elevatorB2",
+      "elevatorB1"
+    ],
+    "lobbyFloor4": [
+      "elevatorFloor4",
+      "lobbyFloor4B"
+    ],
+    "lobbyFloor4B": [
+      "lobbyFloor4",
+      "restroomFloor4",
+      "outsidePatientRoom4"
+    ],
+    "insidePatientRoom4": [
+      "outsidePatientRoom4"
+    ],
+    "elevatorB1": [
+      "lobbyB1",
+      "elevatorFloor1",
+      "elevatorFloor2",
+      "elevatorFloor3",
+      "elevatorB2",
+      "elevatorFloor4"
+    ],
+    "lobbyB1": [
+      "elevatorB1",
+      "lobbyB1B",
+      "examRoom1",
+      "outsideRefraction",
+      "outsideMinorSurgery",
+      "insidePatientRoom2",
+      "outsideImaging",
+      "restroomB1"
+    ],
+    "lobbyB1B": [
+      "lobbyB1",
+      "examRoom1",
+      "examRoom2",
+      "examRoom2",
+      "outsideRefraction"
+    ],
+    "examRoom1": [
+      "examRoom1Equipment",
+      "lobbyB1"
+    ],
+    "examRoom1Equipment": [
+      "examRoom1",
+      "lobbyB1"
+    ],
+    "examRoom2": [
+      "examRoom1Equipment",
+      "examRoom2Equipment",
+      "lobbyB1"
+    ],
+    "examRoom2Equipment": [
+      "examRoom2",
+      "lobbyB1"
+    ],
+    "outsideRefraction": [
+      "examRoom2",
+      "refractionRoom1",
+      "lobbyB1",
+      "lobbyFloor4B",
+      "outsideImaging",
+      "outsideMinorSurgery",
+      "restroomB1"
+    ],
+    "refractionRoom1Equipment": [
+      "refractionRoom1",
+      "outsideRefraction"
+    ],
+    "refractionRoom2": [
+      "outsideRefraction",
+      "refractionRoom2Equipment"
+    ],
+    "refractionRoom2Equipment": [
+      "refractionRoom2",
+      "outsideRefraction"
+    ],
+    "restroomB1": [
+      "outsideImaging",
+      "lobbyB1"
+    ],
+    "outsideImaging": [
+      "restroomB1",
+      "imagingRoom",
+      "lobbyB1",
+      "outsideMinorSurgery"
+    ],
+    "imagingRoom": [
+      "outsideImaging",
+      "imagingEquipment1",
+      "imagingEquipment2",
+      "imagingEquipment3",
+      "imagingEquipment4",
+      "imagingEquipment5"
+    ],
+    "imagingEquipment1": [
+      "imagingRoom",
+      "imagingEquipment2",
+      "outsideImaging",
+      "imagingEquipment3",
+      "imagingEquipment4",
+      "imagingEquipment5"
+    ],
+    "imagingEquipment2": [
+      "imagingEquipment1",
+      "imagingEquipment3",
+      "imagingRoom",
+      "outsideImaging",
+      "imagingEquipment4",
+      "imagingEquipment5"
+    ],
+    "imagingEquipment3": [
+      "imagingEquipment2",
+      "imagingEquipment4",
+      "imagingRoom",
+      "outsideImaging",
+      "imagingEquipment1",
+      "imagingEquipment5"
+    ],
+    "imagingEquipment4": [
+      "imagingEquipment3",
+      "imagingEquipment5",
+      "imagingRoom",
+      "outsideImaging",
+      "imagingEquipment1",
+      "imagingEquipment2"
+    ],
+    "imagingEquipment5": [
+      "imagingEquipment4",
+      "outsideImaging",
+      "imagingRoom",
+      "imagingEquipment1",
+      "imagingEquipment2",
+      "imagingEquipment3"
+    ],
+    "outsideMinorSurgery": [
+      "minorSurgeryRoom",
+      "minorSurgeryRoom",
+      "lobbyB1",
+      "outsideImaging"
+    ],
+    "minorSurgeryEquipment": [
+      "minorSurgeryRoom",
+      "outsideMinorSurgery"
+    ],
+    "elevatorB2": [
+      "elevatorFloor1",
+      "outsideB2",
+      "elevatorFloor1",
+      "elevatorB1",
+      "elevatorFloor2",
+      "elevatorFloor3",
+      "elevatorFloor4"
+    ]
+  },
+  "outdoor|porch": {
+    "yaw": 356.09,
+    "pitch": 3.13
+  },
+  "porch|outsideMainLobby": {
+    "yaw": 357,
+    "pitch": -1.63
+  },
+  "porch|outdoor": {
+    "yaw": 277.03,
+    "pitch": -7.78
+  },
+  "outsideOpticalDesk|insideOpticalDesk": {
+    "yaw": 262.97,
+    "pitch": -13.27
+  },
+  "porch|insideOpticalDesk": {
+    "yaw": 285.05,
+    "pitch": -6.92
+  },
+  "insideOpticalDesk|opticalEquipment": {
+    "yaw": 352.12,
+    "pitch": -1.1
+  },
+  "opticalEquipment|porch": {
+    "yaw": 262.62,
+    "pitch": -2.12
+  },
+  "opticalEquipment|outdoor": {
+    "yaw": 252.55,
+    "pitch": -10.85
+  },
+  "outsideMainLobby|checkinDesk": {
+    "yaw": 356.53,
+    "pitch": -8.16
+  },
+  "outsideMainLobby|waitingArea": {
+    "yaw": 327.84,
+    "pitch": -8.82
+  },
+  "checkinDesk|insidePharmacy": {
+    "yaw": 87.52,
+    "pitch": -7.61
+  },
+  "checkinDesk|waitingArea": {
+    "yaw": 292.35,
+    "pitch": -12.62
+  },
+  "checkinDesk|emergencyArea": {
+    "yaw": 298.23,
+    "pitch": -1.41
+  },
+  "outsideMainLobby|emergencyArea": {
+    "yaw": 333.56,
+    "pitch": -1.31
+  },
+  "outsideMainLobby|elevatorFloor1": {
+    "yaw": 283.48,
+    "pitch": -7.94
+  },
+  "outsideMainLobby|insidePharmacy": {
+    "yaw": 31.69,
+    "pitch": -4.21
+  },
+  "insidePharmacy|checkinDesk": {
+    "yaw": 79.34,
+    "pitch": -8.65
+  },
+  "checkinDesk|elevatorFloor1": {
+    "yaw": 194.43,
+    "pitch": -5.99
+  },
+  "waitingArea|emergencyArea": {
+    "yaw": 65.16,
+    "pitch": -5.05
+  },
+  "waitingArea|checkinDesk": {
+    "yaw": 228.73,
+    "pitch": -5.87
+  },
+  "emergencyArea|waitingArea": {
+    "yaw": 199.43,
+    "pitch": -15.66
+  },
+  "emergencyArea|checkinDesk": {
+    "yaw": 200.32,
+    "pitch": -3.09
+  },
+  "elevatorFloor1|checkinDesk": {
+    "yaw": 16.68,
+    "pitch": -8.2
+  },
+  "elevatorFloor1|elevatorB2": {
+    "yaw": 344.93,
+    "pitch": 0.89
+  },
+  "elevatorFloor1|elevatorFloor4": {
+    "yaw": 345.9,
+    "pitch": 17.11
+  },
+  "elevatorFloor1|elevatorFloor3": {
+    "yaw": 345.49,
+    "pitch": 13.92
+  },
+  "elevatorFloor1|elevatorB1": {
+    "yaw": 350.96,
+    "pitch": 4.86
+  },
+  "elevatorFloor1|elevatorFloor2": {
+    "yaw": 345.4,
+    "pitch": 11.95
+  },
+  "elevatorFloor2|elevatorFloor1": {
+    "yaw": 165.08,
+    "pitch": 8.69
+  },
+  "elevatorFloor2|elevatorFloor3": {
+    "yaw": 164.09,
+    "pitch": 14.26
+  },
+  "elevatorFloor2|outdoor": {
+    "yaw": 157.45,
+    "pitch": 16.9
+  },
+  "elevatorFloor2|elevatorB2": {
+    "yaw": 159.53,
+    "pitch": 0.65
+  },
+  "elevatorFloor2|elevatorB1": {
+    "yaw": 161.95,
+    "pitch": 5.15
+  },
+  "elevatorFloor3|elevatorFloor4": {
+    "yaw": 10.87,
+    "pitch": 15.97
+  },
+  "elevatorFloor3|elevatorFloor2": {
+    "yaw": 9.53,
+    "pitch": 10.13
+  },
+  "elevatorFloor3|elevatorB2": {
+    "yaw": 9.03,
+    "pitch": -14.39
+  },
+  "elevatorFloor3|elevatorB1": {
+    "yaw": 8.25,
+    "pitch": -6.2
+  },
+  "elevatorFloor3|elevatorFloor1": {
+    "yaw": 7.34,
+    "pitch": 2.73
+  },
+  "elevatorFloor3|lobbyFloor3": {
+    "yaw": 111.33,
+    "pitch": -10.79
+  },
+  "lobbyFloor3|outsideLab": {
+    "yaw": 273.68,
+    "pitch": -3.34
+  },
+  "lobbyFloor3|lobbyFloor3Center": {
+    "yaw": 282.51,
+    "pitch": -20.59
+  },
+  "lobbyFloor3|patientRoom1": {
+    "yaw": 152.43,
+    "pitch": -10.23
+  },
+  "lobbyFloor3|patientRoom2": {
+    "yaw": 156.72,
+    "pitch": -5.34
+  },
+  "lobbyFloor3|checkinDeskFloor3": {
+    "yaw": 311.4,
+    "pitch": -6.84
+  },
+  "lobbyFloor3Center|elevatorFloor3": {
+    "yaw": 44.9,
+    "pitch": -3.27
+  },
+  "lobbyFloor3Center|lobbyFloor3": {
+    "yaw": 66.37,
+    "pitch": -22.27
+  },
+  "lobbyFloor3Center|patientRoom1": {
+    "yaw": 98.18,
+    "pitch": -6.46
+  },
+  "lobbyFloor3Center|restroomFloor3": {
+    "yaw": 122.47,
+    "pitch": -3.03
+  },
+  "lobbyFloor3Center|patientRoom3": {
+    "yaw": 130.15,
+    "pitch": -2.25
+  },
+  "lobbyFloor3Center|checkinDeskFloor3": {
+    "yaw": 338.12,
+    "pitch": -6.52
+  },
+  "lobbyFloor3Center|outsideLab": {
+    "yaw": 271.37,
+    "pitch": -5.66
+  },
+  "lobbyFloor3Center|patientRoom2": {
+    "yaw": 112.66,
+    "pitch": -3.68
+  },
+  "patientRoom1|insidePatientRoom1": {
+    "yaw": 352.47,
+    "pitch": -5.84
+  },
+  "patientRoom1|patientRoom2": {
+    "yaw": 60.03,
+    "pitch": -6.68
+  },
+  "patientRoom1|insidePatientRoom3": {
+    "yaw": 80.03,
+    "pitch": -1.09
+  },
+  "patientRoom1|checkinDeskFloor3": {
+    "yaw": 246.48,
+    "pitch": -7.22
+  },
+  "patientRoom1|patientRoom3": {
+    "yaw": 82.78,
+    "pitch": -3.84
+  },
+  "patientRoom1|lobbyFloor3Center": {
+    "yaw": 214.57,
+    "pitch": -21.51
+  },
+  "patientRoom1|outsideLab": {
+    "yaw": 177.95,
+    "pitch": -8.75
+  },
+  "insidePatientRoom1|patientRoom1Equipment": {
+    "yaw": 285.18,
+    "pitch": -17.8
+  },
+  "insidePatientRoom1|patientRoom1": {
+    "yaw": 220.98,
+    "pitch": -7.96
+  },
+  "patientRoom1Equipment|insidePatientRoom1": {
+    "yaw": 72.08,
+    "pitch": -13.29
+  },
+  "patientRoom1Equipment|patientRoom1": {
+    "yaw": 130.94,
+    "pitch": -7.08
+  },
+  "patientRoom2|insidePatientRoom2": {
+    "yaw": 350.06,
+    "pitch": -5.03
+  },
+  "patientRoom2|lobbyFloor3Center": {
+    "yaw": 209.78,
+    "pitch": -14.66
+  },
+  "insidePatientRoom2|patientRoom2": {
+    "yaw": 198.31,
+    "pitch": -5.04
+  },
+  "patientRoom2|patientRoom3": {
+    "yaw": 62.55,
+    "pitch": -3.31
+  },
+  "patientRoom2|restroomFloor3": {
+    "yaw": 48.74,
+    "pitch": -14.56
+  },
+  "restroomFloor3|patientRoom3": {
+    "yaw": 78.9,
+    "pitch": -7.08
+  },
+  "restroomFloor3|lobbyFloor3Center": {
+    "yaw": 249.2,
+    "pitch": -6.39
+  },
+  "patientRoom3|insidePatientRoom3": {
+    "yaw": 346.94,
+    "pitch": -5.8
+  },
+  "patientRoom3|restroomFloor3": {
+    "yaw": 240.87,
+    "pitch": -7.56
+  },
+  "patientRoom3|lobbyFloor3Center": {
+    "yaw": 157.23,
+    "pitch": -3.22
+  },
+  "insidePatientRoom3|patientRoom3": {
+    "yaw": 234.55,
+    "pitch": -4.06
+  },
+  "checkinDeskFloor3|insidePatientRoom3": {
+    "yaw": 237.17,
+    "pitch": -1.25
+  },
+  "checkinDeskFloor3|lobbyFloor3Center": {
+    "yaw": 257.8,
+    "pitch": -25.2
+  },
+  "checkinDeskFloor3|elevatorFloor3": {
+    "yaw": 199.97,
+    "pitch": -4.32
+  },
+  "checkinDeskFloor3|patientRoom1": {
+    "yaw": 221.88,
+    "pitch": -2.44
+  },
+  "checkinDeskFloor3|patientRoom2": {
+    "yaw": 227.79,
+    "pitch": -1.16
+  },
+  "checkinDeskFloor3|outsideLab": {
+    "yaw": 307.35,
+    "pitch": -3.42
+  },
+  "outsideLab|insideLab": {
+    "yaw": 350.83,
+    "pitch": -8.64
+  },
+  "outsideLab|lobbyFloor3Center": {
+    "yaw": 202.63,
+    "pitch": -21.76
+  },
+  "outsideLab|checkinDeskFloor3": {
+    "yaw": 114.53,
+    "pitch": -12.26
+  },
+  "outsideLab|elevatorFloor3": {
+    "yaw": 171.91,
+    "pitch": -3.42
+  },
+  "insideLab|outsideLab": {
+    "yaw": 212.71,
+    "pitch": -11.25
+  },
+  "insideLab|labEquipment": {
+    "yaw": 153.39,
+    "pitch": -4.42
+  },
+  "labEquipment|insideLab": {
+    "yaw": 180.29,
+    "pitch": -8.55
+  },
+  "elevatorFloor4|lobbyFloor4": {
+    "yaw": 15.5,
+    "pitch": -6.47
+  },
+  "elevatorFloor4|elevatorFloor1": {
+    "yaw": 249.17,
+    "pitch": -3.74
+  },
+  "elevatorFloor4|elevatorFloor3": {
+    "yaw": 252.81,
+    "pitch": 5.94
+  },
+  "elevatorFloor4|elevatorFloor2": {
+    "yaw": 251.66,
+    "pitch": 0.66
+  },
+  "elevatorFloor4|elevatorB2": {
+    "yaw": 251.13,
+    "pitch": -14.57
+  },
+  "elevatorFloor4|elevatorB1": {
+    "yaw": 249.26,
+    "pitch": -7.05
+  },
+  "lobbyFloor4|lobbyFloor4B": {
+    "yaw": 167.6,
+    "pitch": -2.47
+  },
+  "lobbyFloor4B|lobbyFloor4": {
+    "yaw": 166.51,
+    "pitch": -4.08
+  },
+  "lobbyFloor4B|restroomFloor4": {
+    "yaw": 298.91,
+    "pitch": -10.11
+  },
+  "lobbyFloor4B|outsidePatientRoom4": {
+    "yaw": 302.74,
+    "pitch": -2.01
+  },
+  "restroomFloor4|lobbyFloor4B": {
+    "yaw": 211.87,
+    "pitch": -7.38
+  },
+  "restroomFloor4|outsidePatientRoom4": {
+    "yaw": 65.47,
+    "pitch": -8.13
+  },
+  "outsidePatientRoom4|restroomFloor4": {
+    "yaw": 219.08,
+    "pitch": -7.77
+  },
+  "outsidePatientRoom4|lobbyFloor4": {
+    "yaw": 164.53,
+    "pitch": -4.3
+  },
+  "outsidePatientRoom4|insidePatientRoom4": {
+    "yaw": 355.64,
+    "pitch": -4.68
+  },
+  "insidePatientRoom4|outsidePatientRoom4": {
+    "yaw": 233.22,
+    "pitch": -2.27
+  },
+  "elevatorB1|lobbyB1": {
+    "yaw": 17.42,
+    "pitch": -7.52
+  },
+  "elevatorB1|elevatorFloor1": {
+    "yaw": 251.94,
+    "pitch": -11.88
+  },
+  "elevatorB1|elevatorFloor2": {
+    "yaw": 250.81,
+    "pitch": -3.06
+  },
+  "elevatorB1|elevatorFloor3": {
+    "yaw": 249.88,
+    "pitch": 6.34
+  },
+  "elevatorB1|elevatorB2": {
+    "yaw": 249.94,
+    "pitch": -19.77
+  },
+  "elevatorB1|elevatorFloor4": {
+    "yaw": 249.48,
+    "pitch": 12.3
+  },
+  "lobbyB1|outsideMinorSurgery": {
+    "yaw": 357.86,
+    "pitch": -1.31
+  },
+  "lobbyB1|elevatorB1": {
+    "yaw": 282.9,
+    "pitch": -5.29
+  },
+  "lobbyB1|outsideRefraction": {
+    "yaw": 339.52,
+    "pitch": -4.75
+  },
+  "lobbyB1|examRoom1": {
+    "yaw": 239.82,
+    "pitch": -0.23
+  },
+  "lobbyB1|insidePatientRoom2": {
+    "yaw": 228.87,
+    "pitch": -1.42
+  },
+  "lobbyB1|lobbyB1B": {
+    "yaw": 298.9,
+    "pitch": -3.65
+  },
+  "lobbyB1|outsideImaging": {
+    "yaw": 351.78,
+    "pitch": 0.15
+  },
+  "lobbyB1B|lobbyB1": {
+    "yaw": 73.08,
+    "pitch": -18.2
+  },
+  "lobbyB1B|examRoom1": {
+    "yaw": 137.66,
+    "pitch": -2.42
+  },
+  "lobbyB1B|outsideRefraction": {
+    "yaw": 300.51,
+    "pitch": -4.48
+  },
+  "lobbyB1B|examRoom2": {
+    "yaw": 125.41,
+    "pitch": -1.07
+  },
+  "examRoom1|lobbyB1": {
+    "yaw": 254.06,
+    "pitch": -3.95
+  },
+  "examRoom1|examRoom1Equipment": {
+    "yaw": 296.28,
+    "pitch": -8.12
+  },
+  "examRoom1Equipment|examRoom1": {
+    "yaw": 34.69,
+    "pitch": -6.09
+  },
+  "examRoom1Equipment|lobbyB1": {
+    "yaw": 123.72,
+    "pitch": -2.14
+  },
+  "examRoom2|examRoom2Equipment": {
+    "yaw": 187.37,
+    "pitch": -5.99
+  },
+  "examRoom2|lobbyB1": {
+    "yaw": 128.5,
+    "pitch": -2.1
+  },
+  "examRoom2Equipment|lobbyB1": {
+    "yaw": 171.41,
+    "pitch": -1.23
+  },
+  "examRoom2Equipment|examRoom2": {
+    "yaw": 161.28,
+    "pitch": -2.44
+  },
+  "outsideRefraction|refractionRoom1": {
+    "yaw": 333.81,
+    "pitch": -4.64
+  },
+  "outsideRefraction|examRoom2": {
+    "yaw": 23.21,
+    "pitch": -3.82
+  },
+  "outsideRefraction|lobbyFloor4B": {
+    "yaw": 278.79,
+    "pitch": -4.34
+  },
+  "outsideRefraction|outsideImaging": {
+    "yaw": 64.84,
+    "pitch": -2.75
+  },
+  "lobbyB1|restroomB1": {
+    "yaw": 353.62,
+    "pitch": -6.02
+  },
+  "outsideRefraction|outsideMinorSurgery": {
+    "yaw": 57.3,
+    "pitch": -7.82
+  },
+  "outsideRefraction|restroomB1": {
+    "yaw": 57.15,
+    "pitch": -13.68
+  },
+  "refractionRoom1|outsideRefraction": {
+    "yaw": 250.6,
+    "pitch": -5.72
+  },
+  "refractionRoom1|refractionRoom1Equipment": {
+    "yaw": 298.42,
+    "pitch": -1.43
+  },
+  "refractionRoom1Equipment|refractionRoom1": {
+    "yaw": 199.31,
+    "pitch": -6.12
+  },
+  "refractionRoom1Equipment|outsideRefraction": {
+    "yaw": 323.39,
+    "pitch": -3.15
+  },
+  "refractionRoom2|refractionRoom2Equipment": {
+    "yaw": 137.12,
+    "pitch": -2.36
+  },
+  "refractionRoom2|outsideRefraction": {
+    "yaw": 172.52,
+    "pitch": -3.32
+  },
+  "refractionRoom2Equipment|outsideRefraction": {
+    "yaw": 190.75,
+    "pitch": -7.66
+  },
+  "restroomB1|outsideImaging": {
+    "yaw": 97.75,
+    "pitch": -4.03
+  },
+  "restroomB1|lobbyB1": {
+    "yaw": 114.97,
+    "pitch": -2.1
+  },
+  "outsideImaging|imagingRoom": {
+    "yaw": 24.9,
+    "pitch": -5.65
+  },
+  "outsideImaging|restroomB1": {
+    "yaw": 258.26,
+    "pitch": -5.48
+  },
+  "outsideImaging|outsideMinorSurgery": {
+    "yaw": 75,
+    "pitch": -5.53
+  },
+  "outsideImaging|lobbyB1": {
+    "yaw": 215.75,
+    "pitch": -2.32
+  },
+  "imagingRoom|imagingEquipment1": {
+    "yaw": 300.41,
+    "pitch": -13.86
+  },
+  "imagingRoom|outsideImaging": {
+    "yaw": 87.23,
+    "pitch": -4.04
+  },
+  "imagingRoom|imagingEquipment2": {
+    "yaw": 288.72,
+    "pitch": -9.27
+  },
+  "imagingRoom|imagingEquipment3": {
+    "yaw": 255.89,
+    "pitch": -5.98
+  },
+  "imagingRoom|imagingEquipment4": {
+    "yaw": 208.91,
+    "pitch": -6.77
+  },
+  "imagingRoom|imagingEquipment5": {
+    "yaw": 103.51,
+    "pitch": -4.93
+  },
+  "imagingEquipment1|imagingEquipment2": {
+    "yaw": 325.64,
+    "pitch": -6.91
+  },
+  "imagingEquipment1|imagingRoom": {
+    "yaw": 203.1,
+    "pitch": -33.93
+  },
+  "imagingEquipment1|outsideImaging": {
+    "yaw": 176.21,
+    "pitch": -4.4
+  },
+  "imagingEquipment1|imagingEquipment3": {
+    "yaw": 287.02,
+    "pitch": -5.02
+  },
+  "imagingEquipment1|imagingEquipment4": {
+    "yaw": 253.33,
+    "pitch": -4.11
+  },
+  "imagingEquipment1|imagingEquipment5": {
+    "yaw": 191.37,
+    "pitch": -3.09
+  },
+  "imagingEquipment2|imagingEquipment3": {
+    "yaw": 173.24,
+    "pitch": -4.9
+  },
+  "imagingEquipment2|imagingEquipment1": {
+    "yaw": 130.74,
+    "pitch": -11.18
+  },
+  "imagingEquipment2|imagingRoom": {
+    "yaw": 104.39,
+    "pitch": -23.21
+  },
+  "imagingEquipment2|outsideImaging": {
+    "yaw": 94.84,
+    "pitch": -4.76
+  },
+  "imagingEquipment2|imagingEquipment4": {
+    "yaw": 150.58,
+    "pitch": -2.36
+  },
+  "imagingEquipment2|imagingEquipment5": {
+    "yaw": 106.89,
+    "pitch": -2.47
+  },
+  "imagingEquipment3|imagingEquipment4": {
+    "yaw": 158.39,
+    "pitch": -5.77
+  },
+  "imagingEquipment3|imagingRoom": {
+    "yaw": 124.73,
+    "pitch": -16.62
+  },
+  "imagingEquipment3|outsideImaging": {
+    "yaw": 129.72,
+    "pitch": -0.95
+  },
+  "imagingEquipment3|imagingEquipment2": {
+    "yaw": 59.34,
+    "pitch": -4.2
+  },
+  "imagingEquipment3|imagingEquipment1": {
+    "yaw": 95.06,
+    "pitch": 0.32
+  },
+  "imagingEquipment3|imagingEquipment5": {
+    "yaw": 137.59,
+    "pitch": 0.32
+  },
+  "imagingEquipment4|imagingEquipment5": {
+    "yaw": 214.64,
+    "pitch": -11.15
+  },
+  "imagingEquipment4|imagingEquipment3": {
+    "yaw": 99.66,
+    "pitch": -8.29
+  },
+  "imagingEquipment4|imagingRoom": {
+    "yaw": 176.64,
+    "pitch": -24.28
+  },
+  "imagingEquipment4|outsideImaging": {
+    "yaw": 207.96,
+    "pitch": -0.63
+  },
+  "imagingEquipment4|imagingEquipment1": {
+    "yaw": 132.54,
+    "pitch": -2.33
+  },
+  "imagingEquipment4|imagingEquipment2": {
+    "yaw": 117.21,
+    "pitch": 0.61
+  },
+  "imagingEquipment5|imagingEquipment4": {
+    "yaw": 17.2,
+    "pitch": -3.91
+  },
+  "imagingEquipment5|outsideImaging": {
+    "yaw": 147.4,
+    "pitch": -6.28
+  },
+  "imagingEquipment5|imagingRoom": {
+    "yaw": 73.36,
+    "pitch": -16.19
+  },
+  "imagingEquipment5|imagingEquipment1": {
+    "yaw": 54.9,
+    "pitch": -5.96
+  },
+  "imagingEquipment5|imagingEquipment2": {
+    "yaw": 40.17,
+    "pitch": -3.65
+  },
+  "imagingEquipment5|imagingEquipment3": {
+    "yaw": 29.39,
+    "pitch": -1.37
+  },
+  "outsideMinorSurgery|minorSurgeryRoom": {
+    "yaw": 351.79,
+    "pitch": -5.79
+  },
+  "outsideMinorSurgery|lobbyB1": {
+    "yaw": 172.17,
+    "pitch": -3.29
+  },
+  "outsideMinorSurgery|outsideImaging": {
+    "yaw": 180.17,
+    "pitch": -3.25
+  },
+  "minorSurgeryRoom|outsideMinorSurgery": {
+    "yaw": 259.81,
+    "pitch": -6.58
+  },
+  "minorSurgeryRoom|minorSurgeryEquipment": {
+    "yaw": 67.5,
+    "pitch": -9.2
+  },
+  "minorSurgeryEquipment|minorSurgeryRoom": {
+    "yaw": 117.22,
+    "pitch": -21.47
+  },
+  "minorSurgeryEquipment|outsideMinorSurgery": {
+    "yaw": 136,
+    "pitch": -4.19
+  },
+  "elevatorB2|outsideB2": {
+    "yaw": 143.4,
+    "pitch": 1.13
+  },
+  "elevatorB2|elevatorFloor1": {
+    "yaw": 34.75,
+    "pitch": -5.38
+  },
+  "elevatorB2|elevatorB1": {
+    "yaw": 33.22,
+    "pitch": -12.09
+  },
+  "elevatorB2|elevatorFloor2": {
+    "yaw": 34.06,
+    "pitch": 0.67
+  },
+  "elevatorB2|elevatorFloor3": {
+    "yaw": 32.49,
+    "pitch": 7.7
+  },
+  "elevatorB2|elevatorFloor4": {
+    "yaw": 31.41,
+    "pitch": 13.95
+  },
+  "outsideB2|outsideB2B": {
+    "yaw": 201.6,
+    "pitch": -12.1
+  },
+  "outsideB2|elevatorB2": {
+    "yaw": 23.24,
+    "pitch": -0.66
+  }
+}

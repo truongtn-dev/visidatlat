@@ -5,7 +5,7 @@ import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import { Viewer } from "@photo-sphere-viewer/core";
 import { MarkersPlugin } from "@photo-sphere-viewer/markers-plugin";
-import { resolveExperienceImage } from "@/lib/cloudinary";
+import { resolveExperienceImage, getCloudinaryImageUrl } from "@/lib/cloudinary";
 import ExperienceSidebar from "./ExperienceSidebar";
 import TourOrcaLabsPanel from "./experience/TourOrcaLabsPanel";
 import type { VisionFilterMode } from "./experience/TourOrcaLabsPanel";
@@ -507,10 +507,12 @@ const SCENE_EXITS: Record<SceneId, SceneExit[]> = {
 };
 
 function navNote(label: Record<Locale, string>): Record<Locale, string> {
+  /** Phòng khi label thiếu (sceneId lạ từ dữ liệu canh tay) — không để nổ cả tour. */
+  const safe = label ?? { vi: "", en: "", km: "" };
   return {
-    vi: `Đi tới: ${label.vi}`,
-    en: `Go to: ${label.en}`,
-    km: `ធ្វើដំណើរទៅ៖ ${label.km}`,
+    vi: `Đi tới: ${safe.vi}`,
+    en: `Go to: ${safe.en}`,
+    km: `ធ្វើដំណើរទៅ៖ ${safe.km}`,
   };
 }
 
@@ -545,6 +547,17 @@ function createHotspotMarkerHtml(spot: Hotspot, locale: Locale = "vi"): string {
   const labelText = spot.label[locale] || spot.label.vi || "";
   const safeTitle = labelText.replace(/"/g, "&quot;");
   return `<div class="immersive360-spot-dot" title="${safeTitle}"></div>`;
+}
+
+/** Chấm đang được chọn để sửa ở chế độ `?edit=1` — to, màu cam, dễ thấy. */
+function createEditingMarkerHtml(spot: Hotspot, locale: Locale = "vi"): string {
+  const labelText = spot.label[locale] || spot.label.vi || "";
+  const safeTitle = labelText.replace(/"/g, "&quot;");
+  return (
+    `<div title="${safeTitle}" style="display:flex;align-items:center;justify-content:center;` +
+    `width:34px;height:34px;border-radius:50%;background:#f97316;border:3px solid #ffffff;` +
+    `box-shadow:0 0 0 6px rgba(249,115,22,0.35);font:700 16px/1 Arial,sans-serif;color:#fff;">✎</div>`
+  );
 }
 
 function probeAudioLoadable(url: string, timeoutMs = 3200): Promise<boolean> {
@@ -725,15 +738,71 @@ export default function ExperienceImmersiveOutdoor({
   const pointerDownRef = useRef<{ x: number; y: number } | null>(null);
   const pickModeRef = useRef(false);
 
+  /**
+   * `?edit=1` — chế độ sửa điểm chạm bằng tay: bấm vào chấm để chọn lối đi,
+   * rồi bấm vào ảnh để đặt chấm sang vị trí mới (tự lưu vào data/tour-hotspot-overrides.json).
+   */
+  const [editMode, setEditMode] = useState(false);
+  const editModeRef = useRef(false);
+  const [editingSpot, setEditingSpot] = useState<{ sceneId: SceneId; to: SceneId } | null>(null);
+  const editingSpotRef = useRef<{ sceneId: SceneId; to: SceneId } | null>(null);
+  /** Toạ độ ĐÃ LƯU xuống file (committed). */
+  const [hotspotOverrides, setHotspotOverrides] = useState<
+    Record<string, { yaw: number; pitch: number }>
+  >({});
+  const hotspotOverridesRef = useRef<Record<string, { yaw: number; pitch: number }>>({});
+  /** Liên kết đích ĐÃ LƯU (committed). */
+  const [exitsOverrides, setExitsOverrides] = useState<Record<string, SceneId[]>>({});
+  const exitsOverridesRef = useRef<Record<string, SceneId[]>>({});
+  /** Bản committed riêng — để huỷ pending mà không mất dữ liệu file. */
+  const committedOverridesRef = useRef<Record<string, { yaw: number; pitch: number }>>({});
+  const committedExitsRef = useRef<Record<string, SceneId[]>>({});
+  /**
+   * Thay đổi ĐANG CHỜ LƯU (chưa ghi file): chấm di chuyển ngay để xem trước,
+   * bấm nút LƯU mới ghi xuống `data/tour-hotspot-overrides.json`.
+   */
+  const pendingCoordsRef = useRef<Record<string, { yaw: number; pitch: number }>>({});
+  const [pendingCoords, setPendingCoords] = useState<
+    Record<string, { yaw: number; pitch: number }>
+  >({});
+  const pendingExitsRef = useRef<Record<string, SceneId[]>>({});
+  const [pendingExits, setPendingExits] = useState<Record<string, SceneId[]>>({});
+  /** Toạ độ cần XOÁ khỏi file khi LƯU (chấm bị xoá). */
+  const pendingDeleteCoordsRef = useRef<Set<string>>(new Set());
+  const [dirtyCount, setDirtyCount] = useState(0);
+  type EditSaveState = "idle" | "dirty" | "saving" | "saved" | "error";
+  const [saveState, setSaveState] = useState<EditSaveState>("idle");
+  const saveStateRef = useRef<EditSaveState>("idle");
+  saveStateRef.current = saveState;
+
+  /** Đích đang chọn trong ô "Thêm chấm mới". */
+  const [addTargetTo, setAddTargetTo] = useState<SceneId | "">("");
+
+  /** Cảnh báo khi tải lại / đóng trang còn thay đổi chưa LƯU. */
+  useEffect(() => {
+    if (!editMode) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (saveStateRef.current === "dirty") {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [editMode]);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const on = params.get("devcoords") === "1";
-    devCoordsEnabledRef.current = on;
-    if (!on) setDevCoords(null);
+    const editing = params.get("edit") === "1";
+    devCoordsEnabledRef.current = on || editing;
+    if (!on && !editing) setDevCoords(null);
     const picking = params.get("pick") === "1";
     pickModeRef.current = picking;
     setPickMode(picking);
+    editModeRef.current = editing;
+    setEditMode(editing);
   }, []);
 
   useEffect(() => {
@@ -863,7 +932,43 @@ export default function ExperienceImmersiveOutdoor({
   }, [loadState, journeyFromUrl?.id, journeyFromUrl?.step, panoEngineGeneration]);
 
   const getSceneHotspots = (sceneId: SceneId) => {
-    const spots = SCENE_HOTSPOTS[sceneId] || [];
+    const coordOverrides = hotspotOverridesRef.current;
+    /**
+     * Danh sách đích: override từ file canh tay, còn thiếu thì dùng SCENE_EXITS.
+     * Lưu ý: mảng rỗng là truthy trong JS — phải kiểm tra length.
+     */
+    const overrideList = exitsOverridesRef.current[sceneId];
+    /**
+     * Override TỒN TẠI (kể cả mảng rỗng = cảnh không có chấm) thì ưu tiên tuyệt đối;
+     * chỉ fallback về SCENE_EXITS khi chưa có override nào cho cảnh này.
+     */
+    const baseList = Array.isArray(overrideList)
+      ? overrideList
+      : (SCENE_EXITS[sceneId] || []).map((e) => e.to);
+    const known = baseList.filter((to) => Boolean(TOUR_SCENE_LABELS[to]));
+    const exitList = known.length > 0 ? known : baseList;
+    const count = exitList.length;
+    const spots: Hotspot[] = exitList.map((to, index) => {
+      const label = TOUR_SCENE_LABELS[to] ?? { vi: to, en: to, km: to };
+      const fallback =
+        SCENE_HOTSPOTS[sceneId]?.find((s) => s.targetSceneId === to) ??
+        ({
+          id: `${sceneId}-to-${to}`,
+          yaw: `${((index * 360) / Math.max(1, count)).toFixed(2)}deg`,
+          pitch: "-8.00deg",
+          label,
+          note: navNote(label),
+          targetSceneId: to,
+        } as Hotspot);
+      const saved = coordOverrides[`${sceneId}|${to}`];
+      return saved
+        ? {
+            ...fallback,
+            yaw: `${saved.yaw.toFixed(2)}deg`,
+            pitch: `${saved.pitch.toFixed(2)}deg`,
+          }
+        : fallback;
+    });
     if (IS_FLOOR_4_LOCKED) {
       return spots.filter((s) => !s.targetSceneId || !isFloor4Scene(s.targetSceneId));
     }
@@ -898,15 +1003,313 @@ export default function ExperienceImmersiveOutdoor({
   };
 
   const applySceneMarkers = (viewer: Viewer, sceneId: SceneId) => {
-    const markersPlugin = viewer.getPlugin(MarkersPlugin) as any;
-    const sceneMarkers = getSceneHotspots(sceneId).map((spot) => ({
-      id: spot.id,
-      position: { yaw: spot.yaw, pitch: spot.pitch },
-      html: createHotspotMarkerHtml(spot, localeRef.current || locale),
-      anchor: "center center",
-    }));
-    markersPlugin?.setMarkers?.(sceneMarkers);
+    /**
+     * Lấy plugin bằng chuỗi "markers" (không dùng class import) — tránh trường hợp
+     * pluginInterop không nhận diện class sau khi bundle, dẫn tới setMarkers bị nuốt.
+     */
+    try {
+      const markersPlugin = viewer.getPlugin("markers") as any;
+      const sceneMarkers = getSceneHotspots(sceneId).map((spot) => {
+        const isBeingEdited =
+          editModeRef.current &&
+          editingSpotRef.current?.sceneId === sceneId &&
+          editingSpotRef.current?.to === spot.targetSceneId;
+        return {
+          id: spot.id,
+          position: { yaw: spot.yaw, pitch: spot.pitch },
+          html: isBeingEdited
+            ? createEditingMarkerHtml(spot, localeRef.current || locale)
+            : createHotspotMarkerHtml(spot, localeRef.current || locale),
+          anchor: "center center",
+        };
+      });
+      /**
+       * Add/update TỪNG marker thay vì setMarkers hàng loạt: PSV v5 setMarkers
+       * (clear + add) có thể văng "already exists" nếu removeMarker lỗi giữa chừng,
+       * làm MẤT TOÀN BỘ chấm của cảnh. Cách này lỗi 1 chấm chỉ bỏ qua chấm đó.
+       */
+      const existingIds = new Set<string>(
+        (markersPlugin?.getMarkers?.() || []).map((m: any) => String(m.id)),
+      );
+      sceneMarkers.forEach((m) => {
+        try {
+          if (existingIds.has(m.id)) {
+            markersPlugin.updateMarker(m, false);
+          } else {
+            markersPlugin.addMarker(m, false);
+          }
+        } catch {
+          /* bỏ qua marker lỗi lẻ */
+        }
+      });
+      // Xoá marker của cảnh khác còn sót (chuyển cảnh nhưng clear/add bị gián đoạn trước đó)
+      const wantedIds = new Set(sceneMarkers.map((m) => m.id));
+      (markersPlugin?.getMarkers?.() || [])
+        .filter((m: any) => !wantedIds.has(String(m.id)))
+        .forEach((m: any) => {
+          try {
+            markersPlugin.removeMarker(String(m.id), false);
+          } catch {
+            /* bỏ qua */
+          }
+        });
+      markersPlugin?.renderMarkers?.();
+    } catch (err) {
+      console.warn("[Tour] Không áp được marker cho cảnh:", sceneId, err);
+    }
   };
+
+  /** Chế độ `?edit=1`: chọn một chấm (theo marker id `<scene>-to-<to>`) để đặt lại vị trí. */
+  const selectEditingSpot = (markerId: string) => {
+    const now = Date.now();
+    if (now - editActionGuardRef.current < 250) return;
+    editActionGuardRef.current = now;
+    const sceneId = activeSceneIdRef.current;
+    const prefix = `${sceneId}-to-`;
+    if (!markerId.startsWith(prefix)) return;
+    const to = markerId.slice(prefix.length) as SceneId;
+    const spot = getSceneHotspots(sceneId).find((s) => s.targetSceneId === to);
+    if (!spot) return;
+    editingSpotRef.current = { sceneId, to };
+    setEditingSpot({ sceneId, to });
+    const v = viewerRef.current;
+    if (v) applySceneMarkers(v, sceneId);
+  };
+
+  /** Gộp committed + pending thành giá trị hiệu lực và vẽ lại marker. */
+  const recomputeEffective = (opts?: { applyMarkers?: boolean }) => {
+    hotspotOverridesRef.current = {
+      ...committedOverridesRef.current,
+      ...pendingCoordsRef.current,
+    };
+    setHotspotOverrides(hotspotOverridesRef.current);
+    exitsOverridesRef.current = {
+      ...committedExitsRef.current,
+      ...pendingExitsRef.current,
+    };
+    setExitsOverrides(exitsOverridesRef.current);
+    setPendingCoords({ ...pendingCoordsRef.current });
+    setPendingExits({ ...pendingExitsRef.current });
+    setDirtyCount(
+      Object.keys(pendingCoordsRef.current).length +
+        Object.keys(pendingExitsRef.current).length,
+    );
+    const v = viewerRef.current;
+    if (v && opts?.applyMarkers !== false) {
+      applySceneMarkers(v, activeSceneIdRef.current);
+    }
+  };
+
+  /**
+   * Chế độ `?edit=1`: đặt chấm đang chọn sang yaw/pitch mới.
+   * Chỉ ghi vào trạng thái CHỜ LƯU — bấm nút LƯU mới ghi file.
+   */
+  const placeEditingSpot = (yaw: number, pitch: number) => {
+    const target = editingSpotRef.current;
+    if (!target) return;
+    pendingCoordsRef.current[`${target.sceneId}|${target.to}`] = { yaw, pitch };
+    setSaveState("dirty");
+    recomputeEffective();
+  };
+
+  /**
+   * Chế độ `?edit=1`: đổi đích của chấm đang chọn (chuyển qua hình khác khi bấm chấm).
+   * Chỉ ghi vào trạng thái CHỜ LƯU — bấm nút LƯU mới ghi file.
+   */
+  const changeEditingTarget = (nextTo: SceneId) => {
+    const target = editingSpotRef.current;
+    if (!target || target.to === nextTo) return;
+    const current =
+      exitsOverridesRef.current[target.sceneId] ||
+      SCENE_EXITS[target.sceneId].map((e) => e.to);
+    const targets = current.map((t) => (t === target.to ? nextTo : t));
+    pendingExitsRef.current[target.sceneId] = targets;
+    /** Toạ độ cũ của đích cũ không còn đúng đích mới — xoá pending toạ độ tương ứng. */
+    delete pendingCoordsRef.current[`${target.sceneId}|${target.to}`];
+    setSaveState("dirty");
+    editingSpotRef.current = { sceneId: target.sceneId, to: nextTo };
+    setEditingSpot(editingSpotRef.current);
+    recomputeEffective();
+  };
+
+  /**
+   * Chế độ `?edit=1`: THÊM một chấm mới trỏ tới `nextTo`.
+   * Chấm mới xuất hiện ở vị trí mặc định — bấm vào ảnh để đặt, rồi LƯU.
+   */
+  const addEditingSpot = (nextTo: SceneId) => {
+    const sceneId = activeSceneIdRef.current;
+    if (!nextTo || nextTo === sceneId) return;
+    const current =
+      exitsOverridesRef.current[sceneId] ||
+      SCENE_EXITS[sceneId].map((e) => e.to);
+    if (current.includes(nextTo)) return; // đã có chấm tới đích này
+    pendingExitsRef.current[sceneId] = [...current, nextTo];
+    setSaveState("dirty");
+    editingSpotRef.current = { sceneId, to: nextTo };
+    setEditingSpot(editingSpotRef.current);
+    recomputeEffective();
+    /** Quay camera nhìn về chấm mới để người dùng thấy ngay chấm vừa thêm. */
+    const v = viewerRef.current;
+    if (v) {
+      const newSpot = getSceneHotspots(sceneId).find(
+        (s) => s.targetSceneId === nextTo,
+      );
+      if (newSpot) {
+        void (v as any).animate?.({
+          yaw: degStringToRad(newSpot.yaw),
+          pitch: Math.max(degStringToRad(newSpot.pitch), (-15 * Math.PI) / 180),
+          zoom: 40,
+          speed: 600,
+          easing: "outCubic",
+        });
+      }
+    }
+  };
+
+  /** Chống bấm xoá double (DOM click + PSV synthesized click cùng lúc). */
+  const editActionGuardRef = useRef(0);
+
+  /**
+   * Chế độ `?edit=1`: XOÁ chấm đang chọn khỏi cảnh.
+   * Toạ độ đã lưu của chấm đó cũng được xoá khi bấm LƯU.
+   */
+  const deleteEditingSpot = () => {
+    const target = editingSpotRef.current;
+    if (!target) return;
+    const now = Date.now();
+    if (now - editActionGuardRef.current < 400) return;
+    editActionGuardRef.current = now;
+    const current =
+      exitsOverridesRef.current[target.sceneId] ||
+      SCENE_EXITS[target.sceneId].map((e) => e.to);
+    const targets = current.filter((t) => t !== target.to);
+    pendingExitsRef.current[target.sceneId] = targets;
+    delete pendingCoordsRef.current[`${target.sceneId}|${target.to}`];
+    pendingDeleteCoordsRef.current.add(`${target.sceneId}|${target.to}`);
+    editingSpotRef.current = null;
+    setEditingSpot(null);
+    setSaveState("dirty");
+    recomputeEffective();
+  };
+
+  /** Chế độ `?edit=1`: ghi toàn bộ thay đổi chờ lưu xuống file qua API. */
+  const saveAllChanges = async () => {
+    if (saveStateRef.current === "saving") return;
+    setSaveState("saving");
+    try {
+      let last: {
+        overrides?: Record<string, { yaw: number; pitch: number }>;
+        exits?: Record<string, SceneId[]>;
+      } | null = null;
+      for (const [key, val] of Object.entries(pendingCoordsRef.current)) {
+        const [sceneId, to] = key.split("|");
+        const res = await fetch("/api/tour-hotspots", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sceneId, to, yaw: val.yaw, pitch: val.pitch }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json?.ok) {
+          throw new Error(String(json?.error || res.status));
+        }
+        last = json;
+      }
+      for (const [sceneId, targets] of Object.entries(pendingExitsRef.current)) {
+        const res = await fetch("/api/tour-hotspots", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "setExits", sceneId, targets }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json?.ok) {
+          throw new Error(String(json?.error || res.status));
+        }
+        last = json;
+      }
+      for (const key of Array.from(pendingDeleteCoordsRef.current)) {
+        const [sceneId, to] = key.split("|");
+        const res = await fetch("/api/tour-hotspots", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sceneId, to }),
+        });
+        const json = await res.json();
+        if (res.ok && json?.ok) {
+          last = json;
+        }
+      }
+      pendingDeleteCoordsRef.current.clear();
+      if (last) {
+        committedOverridesRef.current = last.overrides || {};
+        committedExitsRef.current = last.exits || {};
+      }
+      pendingCoordsRef.current = {};
+      pendingExitsRef.current = {};
+      setSaveState("saved");
+      recomputeEffective();
+      window.setTimeout(() => setSaveState("idle"), 2500);
+    } catch (err) {
+      console.warn("[EditHotspot] Lưu thất bại:", err);
+      setSaveState("error");
+    }
+  };
+
+  /**
+   * Chế độ `?edit=1`: hoàn toạ độ của chấm đang chọn về giá trị đã lưu/mặc định.
+   * Huỷ pending nếu có, rồi xoá override đã lưu trên file (nếu có).
+   */
+  const resetEditingSpot = async () => {
+    const target = editingSpotRef.current;
+    if (!target) return;
+    delete pendingCoordsRef.current[`${target.sceneId}|${target.to}`];
+    try {
+      const res = await fetch("/api/tour-hotspots", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sceneId: target.sceneId, to: target.to }),
+      });
+      const json = await res.json();
+      if (res.ok && json?.ok) {
+        committedOverridesRef.current = json.overrides || {};
+        committedExitsRef.current = json.exits || {};
+      }
+    } catch (err) {
+      console.warn("[EditHotspot] Reset thất bại:", err);
+    }
+    recomputeEffective();
+    setSaveState(
+      Object.keys(pendingCoordsRef.current).length +
+        Object.keys(pendingExitsRef.current).length >
+        0
+        ? "dirty"
+        : "idle",
+    );
+  };
+
+  /** Nạp toạ độ + liên kết đã canh tay từ `data/tour-hotspot-overrides.json` (qua API) — chạy lại khi viewer tạo mới. */
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/tour-hotspots")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: unknown) => {
+        if (cancelled || !json || typeof json !== "object") return;
+        const payload = json as {
+          overrides?: Record<string, { yaw: number; pitch: number }>;
+          exits?: Record<string, SceneId[]>;
+        };
+        committedOverridesRef.current = payload.overrides || {};
+        committedExitsRef.current = payload.exits || {};
+        recomputeEffective({ applyMarkers: false });
+        const v = viewerRef.current;
+        if (v) applySceneMarkers(v, activeSceneIdRef.current);
+      })
+      .catch(() => {
+        /* không có file/JSON lỗi — dùng toạ độ mặc định */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [panoEngineGeneration]);
 
   const goToScene = async (
     sceneId: SceneId,
@@ -915,6 +1318,22 @@ export default function ExperienceImmersiveOutdoor({
   ): Promise<NavigateSceneResult> => {
     const viewer = viewerRef.current as any;
     if (!viewer) return { ok: false, reason: "no_viewer" };
+    /**
+     * PSV v5: gọi `setPanorama` khi texture cũ CÒN ĐANG TẢI sẽ treo promise
+     * vĩnh viễn (cảnh đứng im, chấm không chuyển). Chờ viewer bắn `ready`
+     * trước — timeout 15s đề phòng sự kiện lỡ mất.
+     */
+    if (viewer.state && viewer.state.ready === false) {
+      await new Promise<void>((resolve) => {
+        const timer = window.setTimeout(resolve, 15000);
+        const onReady = () => {
+          window.clearTimeout(timer);
+          viewer.removeEventListener("ready", onReady);
+          resolve();
+        };
+        viewer.addEventListener("ready", onReady);
+      });
+    }
     if (sceneId === activeSceneIdRef.current) return { ok: true };
 
     if (IS_FLOOR_4_LOCKED && isFloor4Scene(sceneId)) {
@@ -940,17 +1359,28 @@ export default function ExperienceImmersiveOutdoor({
       stopAudio();
     }
 
-    await viewer.setPanorama?.(targetSrc, {
-      transition: { effect: "fade", rotation: true },
-      showLoader: false,
-    });
-
-    await viewer.animate?.({
-      pitch: 0,
-      zoom: 34,
-      speed: 560,
-      easing: "outCubic",
-    });
+    /**
+     * `setPanorama` với transition fade dựa vào requestAnimationFrame — khi tab bị
+     * ẩn (rAF dừng) promise có thể KHÔNG bao giờ resolve, khiến cảnh đứng im và
+     * chấm mới không được vẽ. Race với timeout 10s: hết giờ thì vẫn tiếp tục các
+     * bước sau (marker + state) thay vì treo cả tour.
+     */
+    await Promise.race([
+      viewer.setPanorama?.(targetSrc, {
+        transition: { effect: "fade", rotation: true },
+        showLoader: false,
+      }),
+      new Promise((r) => setTimeout(r, 10000)),
+    ]);
+    await Promise.race([
+      viewer.animate?.({
+        pitch: 0,
+        zoom: 34,
+        speed: 560,
+        easing: "outCubic",
+      }),
+      new Promise((r) => setTimeout(r, 6000)),
+    ]);
 
     applySceneMarkers(viewer, sceneId);
     setActiveSceneId(sceneId);
@@ -1241,6 +1671,11 @@ export default function ExperienceImmersiveOutdoor({
       ],
     });
     viewerRef.current = viewer;
+    /** Đặt marker ngay sau khi viewer sẵn sàng — không phụ thuộc event "ready". */
+    applySceneMarkers(viewer, "outdoor");
+    viewer.addEventListener("ready", () => {
+      applySceneMarkers(viewer, "outdoor");
+    });
     setPanoEngineGeneration((g) => g + 1);
 
     const markersPlugin = viewer.getPlugin(MarkersPlugin) as any;
@@ -1280,10 +1715,37 @@ export default function ExperienceImmersiveOutdoor({
       pointerDownRef.current = { x: e.clientX, y: e.clientY };
     };
     const onClickPick = (e: MouseEvent) => {
-      if (!pickModeRef.current) return;
       const down = pointerDownRef.current;
       pointerDownRef.current = null;
       if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+
+      const targetEl = e.target as HTMLElement | null;
+      /**
+       * Click vào chấm marker → tự xử lý điều hướng/chọn chấm NGAY TẠI ĐÂY
+       * (marker element có id dạng `psv-marker-<markerId>`), KHÔNG phụ thuộc
+       * event `select-marker` của PSV — cơ chế đó không ổn định khi marker là
+       * DOM element (đôi khi PSV không bắn, khiến chấm "mất" chức năng bấm).
+       */
+      const markerHit = targetEl?.closest?.(".psv-marker") as HTMLElement | null;
+      if (markerHit) {
+        const markerId = (markerHit.id || "").replace(/^psv-marker-/, "");
+        if (markerId) {
+          if (editModeRef.current) {
+            selectEditingSpot(markerId);
+          } else {
+            void openSpot(markerId, viewer, true, true);
+          }
+        }
+        return;
+      }
+      /**
+       * Chỉ nhận click ĐẴNG TRÊN ẢNH (canvas). Panel sửa điểm, dropdown, navbar…
+       * nằm đè lên khung ảnh — click vào đó phải bỏ qua, nếu không chấm sẽ nhảy theo.
+       */
+      const onCanvas =
+        targetEl instanceof HTMLCanvasElement ||
+        Boolean(targetEl?.closest?.(".psv-canvas-container"));
+      if (!onCanvas) return;
 
       const stage = stageRef.current;
       if (!stage) return;
@@ -1296,11 +1758,16 @@ export default function ExperienceImmersiveOutdoor({
       const pos = dataHelper?.viewerCoordsToSphericalCoords?.({ x, y });
       if (!pos) return;
       const radToDeg = (r: number) => (r * 180) / Math.PI;
-      setPickedCoords({
-        sceneId: activeSceneIdRef.current,
-        yaw: +((((radToDeg(pos.yaw) % 360) + 360) % 360).toFixed(2)),
-        pitch: +(Math.max(-90, Math.min(90, radToDeg(pos.pitch))).toFixed(2)),
-      });
+      const yaw = +((((radToDeg(pos.yaw) % 360) + 360) % 360).toFixed(2));
+      const pitch = +(Math.max(-90, Math.min(90, radToDeg(pos.pitch))).toFixed(2));
+
+      if (pickModeRef.current) {
+        setPickedCoords({ sceneId: activeSceneIdRef.current, yaw, pitch });
+        return;
+      }
+      if (editModeRef.current) {
+        placeEditingSpot(yaw, pitch);
+      }
     };
 
     const stageEl = stageRef.current;
@@ -1308,7 +1775,13 @@ export default function ExperienceImmersiveOutdoor({
     stageEl?.addEventListener("click", onClickPick);
 
     markersPlugin?.addEventListener?.("select-marker", (event: any) => {
-      if (event?.marker?.id) openSpot(event.marker.id, viewer, true, true);
+      const markerId: string | undefined = event?.marker?.id;
+      if (!markerId) return;
+      if (editModeRef.current) {
+        selectEditingSpot(markerId);
+        return;
+      }
+      openSpot(markerId, viewer, true, true);
     });
     markersPlugin?.addEventListener?.("enter-marker", (event: any) => {
       if (event?.marker?.id)
@@ -1351,6 +1824,17 @@ export default function ExperienceImmersiveOutdoor({
     conjunctivitis: "immersive360-vision-conjunctivitis",
   };
   const visionStageClass = visionStageClasses[visionFilter];
+
+  const editBtnStyle: React.CSSProperties = {
+    cursor: "pointer",
+    padding: "4px 10px",
+    borderRadius: 6,
+    border: "1px solid rgba(255,255,255,0.3)",
+    background: "rgba(255,255,255,0.12)",
+    color: "#f8fafc",
+    fontFamily: "inherit",
+    fontSize: 12,
+  };
 
   const activeJourneyId =
     journeyFromUrl?.id && isValidTourJourneyId(journeyFromUrl.id) ? journeyFromUrl.id : null;
@@ -1426,7 +1910,7 @@ export default function ExperienceImmersiveOutdoor({
               style={{
                 position: "absolute",
                 right: 12,
-                bottom: 12,
+                top: 12,
                 zIndex: 40,
                 padding: "8px 12px",
                 borderRadius: 8,
@@ -1440,6 +1924,267 @@ export default function ExperienceImmersiveOutdoor({
               }}
             >
               {`scene: ${activeSceneId}\nyaw:   ${devCoords.yaw.toFixed(2)}\npitch: ${devCoords.pitch.toFixed(2)}`}
+            </div>
+          )}
+          {editMode && (
+            <div
+              style={{
+                position: "absolute",
+                right: 12,
+                /* Nâng lên trên nút OrcaX AI (fixed bottom:20, z:130) — nếu không nút AI
+                   đè lên nút ＋ Thêm / LƯU khiến click chuột thật rơi vào nút AI */
+                bottom: 84,
+                zIndex: 131,
+                maxWidth: 430,
+                padding: "10px 14px",
+                borderRadius: 10,
+                background: "rgba(15,23,42,0.94)",
+                color: "#f8fafc",
+                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                fontSize: 12,
+                lineHeight: 1.7,
+              }}
+            >
+              <div style={{ color: "#fdba74", fontWeight: 700, marginBottom: 2 }}>
+                CHẾ ĐỘ SỬA ĐIỂM CHẠM (?edit=1)
+              </div>
+              <div style={{ opacity: 0.85 }}>
+                B1: bấm vào chấm cần sửa (chấm sẽ thành màu cam ✎).
+              </div>
+              <div style={{ opacity: 0.85 }}>
+                B2: bấm vào ảnh ở vị trí thật của cửa — chấm chạy theo.
+              </div>
+              <div style={{ opacity: 0.85 }}>
+                B3: bấm <strong>LƯU</strong> để ghi xuống file cho chắc.
+              </div>
+              {editingSpot ? (
+                <>
+                  <div style={{ margin: "6px 0 2px", color: "#fdba74" }}>
+                    Đang sửa: {TOUR_SCENE_LABELS[editingSpot.sceneId].vi}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 10,
+                      alignItems: "flex-start",
+                      margin: "4px 0 6px",
+                    }}
+                  >
+                    {(() => {
+                      const targetPublicId =
+                        editingSpot.to === "outdoor"
+                          ? undefined
+                          : TOUR_SCENE_PUBLIC_IDS[editingSpot.to];
+                      const thumb =
+                        targetPublicId
+                          ? getCloudinaryImageUrl(targetPublicId, {
+                              width: 320,
+                              height: 160,
+                              crop: "fill",
+                              quality: 70,
+                              format: "jpg",
+                            })
+                          : outdoorSrcRef.current;
+                      return thumb ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={thumb}
+                          alt={TOUR_SCENE_LABELS[editingSpot.to].vi}
+                          style={{
+                            width: 96,
+                            height: 48,
+                            objectFit: "cover",
+                            borderRadius: 6,
+                            border: "1px solid rgba(255,255,255,0.3)",
+                            flexShrink: 0,
+                          }}
+                        />
+                      ) : null;
+                    })()}
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ opacity: 0.85 }}>
+                        Bấm chấm này sẽ chuyển qua hình:
+                      </div>
+                      <div style={{ fontWeight: 700 }}>
+                        {TOUR_SCENE_LABELS[editingSpot.to].vi}
+                      </div>
+                      <select
+                        value={editingSpot.to}
+                        onChange={(e) =>
+                          changeEditingTarget(e.target.value as SceneId)
+                        }
+                        style={{
+                          marginTop: 4,
+                          width: "100%",
+                          padding: "4px 6px",
+                          borderRadius: 6,
+                          background: "rgba(255,255,255,0.14)",
+                          color: "#f8fafc",
+                          border: "1px solid rgba(255,255,255,0.3)",
+                          fontFamily: "inherit",
+                          fontSize: 12,
+                        }}
+                      >
+                        {(Object.keys(TOUR_SCENE_LABELS) as SceneId[]).map((id) => (
+                          <option key={id} value={id} style={{ color: "#0f172a" }}>
+                            {TOUR_SCENE_LABELS[id].vi}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <div style={{ opacity: 0.75 }}>
+                    {(() => {
+                      const key = `${editingSpot.sceneId}|${editingSpot.to}`;
+                      const pending = pendingCoords[key];
+                      const committed = hotspotOverrides[key];
+                      if (pending) {
+                        return `đang chờ LƯU: yaw ${pending.yaw} · pitch ${pending.pitch}`;
+                      }
+                      return committed
+                        ? `đã lưu: yaw ${committed.yaw} · pitch ${committed.pitch}`
+                        : "còn toạ độ mặc định (chưa canh)";
+                    })()}
+                  </div>
+                  <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "center" }}>
+                    <button
+                      type="button"
+                      onClick={() => void resetEditingSpot()}
+                      style={editBtnStyle}
+                    >
+                      Reset vị trí
+                    </button>
+                    <button
+                      type="button"
+                      onClick={deleteEditingSpot}
+                      style={{ ...editBtnStyle, color: "#fca5a5", borderColor: "rgba(252,165,165,0.5)" }}
+                    >
+                      Xoá chấm
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        editingSpotRef.current = null;
+                        setEditingSpot(null);
+                        const v = viewerRef.current;
+                        if (v) applySceneMarkers(v, activeSceneIdRef.current);
+                      }}
+                      style={editBtnStyle}
+                    >
+                      Bỏ chọn
+                    </button>
+                  </div>
+                  {/* Thêm chấm mới: ô select TỰ CHỌN SẴN đích đầu tiên còn trống — bấm ＋ Thêm là thêm được ngay */}
+                  {(() => {
+                    const curTargets =
+                      exitsOverrides[activeSceneId] ||
+                      SCENE_EXITS[activeSceneId]?.map((x) => x.to) ||
+                      [];
+                    const availableScenes = (
+                      Object.keys(TOUR_SCENE_LABELS) as SceneId[]
+                    ).filter(
+                      (id) => id !== activeSceneId && !curTargets.includes(id),
+                    );
+                    const effectiveAddTarget: SceneId | "" = availableScenes.includes(
+                      addTargetTo as SceneId,
+                    )
+                      ? (addTargetTo as SceneId)
+                      : (availableScenes[0] ?? "");
+                    return (
+                      <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.15)" }}>
+                        <div style={{ opacity: 0.85, marginBottom: 4 }}>
+                          Thêm chấm mới trỏ tới:
+                        </div>
+                        <div style={{ display: "flex", gap: 8 }}>
+                          <select
+                            value={effectiveAddTarget}
+                            onChange={(e) => setAddTargetTo(e.target.value as SceneId)}
+                            style={{
+                              flex: 1,
+                              padding: "4px 6px",
+                              borderRadius: 6,
+                              background: "rgba(255,255,255,0.14)",
+                              color: "#f8fafc",
+                              border: "1px solid rgba(255,255,255,0.3)",
+                              fontFamily: "inherit",
+                              fontSize: 12,
+                            }}
+                          >
+                            {availableScenes.map((id) => (
+                              <option key={id} value={id} style={{ color: "#0f172a" }}>
+                                {TOUR_SCENE_LABELS[id].vi}
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (effectiveAddTarget) {
+                                addEditingSpot(effectiveAddTarget as SceneId);
+                              }
+                            }}
+                            disabled={!effectiveAddTarget}
+                            style={{ ...editBtnStyle, fontWeight: 700 }}
+                          >
+                            ＋ Thêm
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </>
+              ) : (
+                <div style={{ marginTop: 4, opacity: 0.75 }}>
+                  {dirtyCount > 0
+                    ? `● ${dirtyCount} thay đổi CHƯA LƯU — bấm chấm khác để tiếp tục, hoặc lưu từ chấm đang chọn.`
+                    : "Chưa chọn chấm nào — hãy bấm vào một chấm trên ảnh."}
+                </div>
+              )}
+              {saveState === "error" && (
+                <div style={{ marginTop: 6, color: "#fca5a5" }}>
+                  ⚠ Lỗi khi lưu — kiểm tra console, thử bấm LƯU lại.
+                </div>
+              )}
+              {/* Nút LƯU đặt RIÊNG — luôn hiển thị khi có thay đổi chờ, kể cả sau khi xoá chấm */}
+              <div style={{ display: "flex", gap: 10, marginTop: 8, alignItems: "center" }}>
+                <button
+                  type="button"
+                  onClick={() => void saveAllChanges()}
+                  disabled={saveState === "saving" || dirtyCount === 0}
+                  style={{
+                    ...editBtnStyle,
+                    fontWeight: 700,
+                    cursor:
+                      saveState === "saving" || dirtyCount === 0
+                        ? "default"
+                        : "pointer",
+                    background:
+                      dirtyCount > 0 && saveState !== "saving"
+                        ? "#16a34a"
+                        : "rgba(255,255,255,0.12)",
+                    borderColor:
+                      dirtyCount > 0 && saveState !== "saving"
+                        ? "#22c55e"
+                        : "rgba(255,255,255,0.3)",
+                  }}
+                >
+                  {saveState === "saving"
+                    ? "Đang lưu…"
+                    : dirtyCount > 0
+                      ? `LƯU (${dirtyCount})`
+                      : saveState === "saved"
+                        ? "✓ Đã lưu"
+                        : "LƯU"}
+                </button>
+                {dirtyCount > 0 && (
+                  <span style={{ color: "#fde68a" }}>
+                    ● {dirtyCount} thay đổi chưa lưu
+                  </span>
+                )}
+              </div>
+              <div style={{ marginTop: 6, opacity: 0.55, fontSize: 11 }}>
+                Đổi cảnh bằng sidebar vẫn hoạt động bình thường.
+              </div>
             </div>
           )}
           {pickMode && (
