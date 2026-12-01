@@ -1066,8 +1066,8 @@
     "pitch": -9.2
   },
   "minorSurgeryEquipment|minorSurgeryRoom": {
-    "yaw": 117.22,
-    "pitch": -21.47
+    "yaw": 132.52,
+    "pitch": -40.85
   },
   "minorSurgeryEquipment|outsideMinorSurgery": {
     "yaw": 136,
@@ -1104,5 +1104,85 @@
   "outsideB2|elevatorB2": {
     "yaw": 23.24,
     "pitch": -0.66
+  },
+  "opticalEquipment|m:opticalEdger": {
+    "yaw": 44.31,
+    "pitch": -13.3
+  },
+  "opticalEquipment|m:opticalScanner": {
+    "yaw": 66.13,
+    "pitch": -26.58
+  },
+  "opticalEquipment|m:opticalHeater": {
+    "yaw": 79.19,
+    "pitch": -33.57
+  },
+  "opticalEquipment|m:opticalLensmeter": {
+    "yaw": 90.79,
+    "pitch": -25.35
+  },
+  "opticalEquipment|m:opticalBlocker": {
+    "yaw": 109.3,
+    "pitch": -32.59
+  },
+  "opticalEquipment|m:opticalHandEdger": {
+    "yaw": 122.27,
+    "pitch": -23.05
+  },
+  "examRoom1Equipment|m:exam1LaserSlit": {
+    "yaw": 6.52,
+    "pitch": -0.89
+  },
+  "labEquipment|m:labBiochem": {
+    "yaw": 43.04,
+    "pitch": -21.62
+  },
+  "labEquipment|m:labCentrifuge": {
+    "yaw": 80.32,
+    "pitch": -23.1
+  },
+  "labEquipment|m:labHaematology": {
+    "yaw": 112.53,
+    "pitch": -11.07
+  },
+  "patientRoom1Equipment|m:p1Slit": {
+    "yaw": 176.76,
+    "pitch": -9.37
+  },
+  "minorSurgeryEquipment|m:minorMicroscope": {
+    "yaw": 239.61,
+    "pitch": -20.59
+  },
+  "refractionRoom1Equipment|m:ref1Chart": {
+    "yaw": 164.18,
+    "pitch": 1.33
+  },
+  "refractionRoom1Equipment|m:ref1Lensmeter": {
+    "yaw": 137.41,
+    "pitch": -5.38
+  },
+  "refractionRoom1Equipment|m:ref1Autorefractor": {
+    "yaw": 93.91,
+    "pitch": -5.7
+  },
+  "imagingEquipment1|m:imgDigitalSlit": {
+    "yaw": 267.96,
+    "pitch": -9.19
+  },
+  "imagingEquipment2|m:imgLaserSlit": {
+    "yaw": 188.65,
+    "pitch": -11.67
+  },
+  "imagingEquipment3|m:imgTopographer": {
+    "yaw": 151.71,
+    "pitch": -12.37
+  },
+  "imagingEquipment4|m:imgOct": {
+    "yaw": 120.66,
+    "pitch": -8.56
+  },
+  "imagingEquipment5|m:imgFundus": {
+    "yaw": 104.65,
+    "pitch": -10.94
   }
 }

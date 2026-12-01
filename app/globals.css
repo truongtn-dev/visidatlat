@@ -6119,6 +6119,36 @@ body[data-route-mode="immersive"] .site-chatbot {
   box-shadow: 0 0 25px rgba(59, 130, 246, 1), 0 0 45px rgba(96, 165, 250, 0.9);
 }
 
+/* Chấm mô tả TỪNG MÁY — màu ngọc để khách phân biệt với chấm chuyển cảnh */
+.immersive360-spot-dot-device {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #0d9488;
+  box-shadow: 0 0 14px rgba(13, 148, 136, 0.9), 0 0 26px rgba(20, 184, 166, 0.55);
+}
+
+.immersive360-spot-dot-device::before {
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-color: rgba(13, 148, 136, 0.85);
+}
+
+.immersive360-spot-dot-device::after {
+  top: -14px;
+  left: -14px;
+  right: -14px;
+  bottom: -14px;
+  background: rgba(13, 148, 136, 0.32);
+}
+
+.immersive360-spot-dot-device:hover {
+  background: #14b8a6;
+  border-color: #ffffff;
+  box-shadow: 0 0 24px rgba(20, 184, 166, 1), 0 0 40px rgba(45, 212, 191, 0.9);
+}
+
 @keyframes spot-beacon-pulse {
   0% {
     transform: scale(0.5);
@@ -6205,6 +6235,50 @@ body[data-route-mode="immersive"] .site-chatbot {
   color: #334155;
   line-height: 1.58;
   font-size: 1.02rem;
+}
+
+/* ===== Card mô tả TỪNG MÁY (chấm trên ảnh thiết bị, hover là hiện) ===== */
+.immersive360-device-pop {
+  /* Chỉ hiển thị thông tin — KHÔNG chặn click vào chấm/ảnh bên dưới */
+  pointer-events: none;
+  z-index: 9;
+  max-width: min(86vw, 340px);
+  max-height: min(62vh, 420px);
+  overflow: hidden;
+}
+
+.immersive360-device-pop-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369a1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.immersive360-device-pop p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 720px) {
+  .immersive360-device-pop {
+    max-width: min(90vw, 300px);
+    max-height: 50vh;
+  }
+
+  .immersive360-device-pop h2 {
+    font-size: 1.16rem !important;
+  }
+
+  .immersive360-device-pop p {
+    font-size: 0.9rem;
+  }
 }
 
 .immersive360-coords {

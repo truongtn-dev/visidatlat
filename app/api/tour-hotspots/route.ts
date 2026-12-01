@@ -71,6 +71,16 @@ function isSafeKeyPart(value: unknown): value is string {
   return typeof value === "string" && /^[A-Za-z][A-Za-z0-9]{0,63}$/.test(value);
 }
 
+/**
+ * Khoá phần thứ hai: sceneId thường, hoặc `m:<machineId>` cho chấm mô tả máy.
+ * Chấm máy dùng chung file override để `?edit=1` chỉnh tay được.
+ */
+function isSafeTargetPart(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  if (value.startsWith("m:")) return isSafeKeyPart(value.slice(2));
+  return isSafeKeyPart(value);
+}
+
 export async function GET() {
   const { data, exits } = readOverrides();
   return NextResponse.json({ overrides: data, exits });
@@ -129,7 +139,7 @@ export async function POST(request: Request) {
   const { sceneId, to } = body;
   const yaw = Number(body.yaw);
   const pitch = Number(body.pitch);
-  if (!isSafeKeyPart(sceneId) || !isSafeKeyPart(to)) {
+  if (!isSafeKeyPart(sceneId) || !isSafeTargetPart(to)) {
     return NextResponse.json(
       { error: "sceneId/to không hợp lệ." },
       { status: 400 },
@@ -160,7 +170,7 @@ export async function DELETE(request: Request) {
   }
 
   const { sceneId, to } = body;
-  if (!isSafeKeyPart(sceneId) || !isSafeKeyPart(to)) {
+  if (!isSafeKeyPart(sceneId) || !isSafeTargetPart(to)) {
     return NextResponse.json({ error: "sceneId/to không hợp lệ." }, { status: 400 });
   }
 

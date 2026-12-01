@@ -192,6 +192,371 @@ const TOUR_SCENE_LABELS: Record<SceneId, Record<Locale, string>> = {
   outsideB2B: { vi: "Bên ngoài B2 (góc 2)", en: "Outside B2 (View 2)", km: "ខាងក្រៅ B2 (ទិដ្ឋភាព២)" },
 };
 
+/**
+ * Mô tả TỪNG MÁY đặt trên ảnh 360 — rê chuột vào chấm là hiện card ngay tại máy
+ * (giống tour Sóc Trăng). Nội dung lấy từ tài liệu bệnh viện gửi (Google Doc).
+ * Toạ độ đọc bằng lưới độ trên ảnh overview của từng panorama.
+ */
+type DeviceMachine = {
+  id: string;
+  /** Toạ độ chấm trên ảnh 360 (độ) */
+  yaw: number;
+  pitch: number;
+  name: Record<Locale, string>;
+  desc: Record<Locale, string>;
+};
+
+const TOUR_DEVICE_MACHINES: Partial<Record<SceneId, DeviceMachine[]>> = {
+  /* HÌNH 5 — Thiết bị quầy kính (khu mài lắp kính), tính từ trái sang phải */
+  opticalEquipment: [
+    {
+      id: "opticalEdger",
+      yaw: 214,
+      pitch: -18,
+      name: {
+        vi: "Máy mài tròng kính tự động",
+        en: "Automatic lens edger",
+        km: "ម៉ាស៊ីនកាត់វ៉ែនតាស្វ័យប្រវត្តិ",
+      },
+      desc: {
+        vi: "Máy chính dùng để cắt và mài định hình tròng kính thô sao cho khớp chính xác với kích thước của gọng kính.",
+        en: "The main unit that cuts and grinds a rough lens blank so it matches the frame size precisely.",
+        km: "ម៉ាស៊ីនចម្បងសម្រាប់កាត់ និងខាត់កញ្ចក់វ៉ែនតាឱ្យត្រូវនឹងទំហំស៊ុមយ៉ាងជាក់លាក់។",
+      },
+    },
+    {
+      id: "opticalScanner",
+      yaw: 224,
+      pitch: -27,
+      name: {
+        vi: "Máy quét gọng kính / đo tâm",
+        en: "Frame scanner / tracer",
+        km: "ម៉ាស៊ីនស្កេនស៊ុមវ៉ែនតា",
+      },
+      desc: {
+        vi: "Dùng để quét và lấy thông số kích thước, hình dáng của gọng kính, sau đó truyền dữ liệu sang máy mài tự động.",
+        en: "Scans the frame to capture its size and shape, then sends the data to the automatic edger.",
+        km: "ស្កេនស៊ុមវ៉ែនតាដើម្បីយកទំហំ និងរូបរាង បន្ទាប់មកបញ្ជូនទិន្នន័យទៅម៉ាស៊ីនកាត់ស្វ័យប្រវត្តិ។",
+      },
+    },
+    {
+      id: "opticalHeater",
+      yaw: 238,
+      pitch: -30,
+      name: {
+        vi: "Nồi gia nhiệt gọng kính",
+        en: "Frame heater",
+        km: "ម៉ាស៊ីនកំដៅស៊ុមវ៉ែនតា",
+      },
+      desc: {
+        vi: "Làm nóng gọng kính nhựa (bằng hạt cát/bi nhiệt hoặc hơi nóng) để làm mềm gọng, giúp kỹ thuật viên dễ dàng uốn chỉnh cho vừa vặn với khuôn mặt người đeo.",
+        en: "Heats plastic frames (via hot beads or warm air) to soften them so the technician can bend them to fit the wearer's face.",
+        km: "កំដៅស៊ុមវ៉ែនតាប្លាស្ទិក (ដោយគ្រាប់កំដៅ ឬខ្យល់ក្តៅ) ដើម្បីធ្វើឱ្យទន់ ងាយបត់កែឱ្យស្របនឹងមុខអ្នកពាក់។",
+      },
+    },
+    {
+      id: "opticalLensmeter",
+      yaw: 246,
+      pitch: -24,
+      name: {
+        vi: "Máy đo tiêu cự / đo độ kính",
+        en: "Lensmeter (power measurement)",
+        km: "ម៉ាស៊ីនវាស់កម្រិតកញ្ចក់",
+      },
+      desc: {
+        vi: "Kiểm tra lại chính xác số độ (cận, viễn, loạn) và đánh dấu tâm quang học của tròng kính trước và sau khi mài.",
+        en: "Verifies the exact prescription (myopia, hyperopia, astigmatism) and marks the optical centre of the lens before and after edging.",
+        km: "ពិនិត្យកម្រិតវ៉ែនតាឡើងវិញឱ្យជាក់លាក់ និងសម្គាល់ចំណុចកណ្តាលអុបទិករបស់កញ្ចក់។",
+      },
+    },
+    {
+      id: "opticalBlocker",
+      yaw: 259,
+      pitch: -25,
+      name: {
+        vi: "Máy định tâm / gắn đế mút",
+        en: "Lens blocker / centring unit",
+        km: "ម៉ាស៊ីនកំណត់ចំណុចកណ្តាល",
+      },
+      desc: {
+        vi: "Cố định miếng đế nhựa nhỏ (chặn tâm) lên bề mặt tròng kính đúng vị trí tâm mắt đã đo, để đưa tròng kính vào máy mài mà không bị lệch trục.",
+        en: "Fixes a small plastic blocking pad onto the lens exactly at the measured eye centre so the lens sits in the edger without axis drift.",
+        km: "ដាក់បន្ទះប្លាស្ទិកតូចលើផ្ទៃកញ្ចក់ត្រង់ចំណុចកណ្តាលភ្នែកដែលបានវាស់ ដើម្បីកុំឱ្យកញ្ចក់រអិលពេលកាត់។",
+      },
+    },
+    {
+      id: "opticalHandEdger",
+      yaw: 279,
+      pitch: -28,
+      name: {
+        vi: "Máy mài tay thủ công",
+        en: "Manual hand edger",
+        km: "ម៉ាស៊ីនខាត់ដោយដៃ",
+      },
+      desc: {
+        vi: "Dùng để mài chỉnh sửa tinh lại các góc cạnh, vát mép tròng kính bằng tay sau khi máy tự động đã cắt xong.",
+        en: "Used to hand-finish the edges and bevel the lens after the automatic edger has cut it.",
+        km: "ប្រើសម្រាប់ខាត់កែជ្រុង និងធ្វើមុំកញ្ចក់ដោយដៃ បន្ទាប់ពីម៉ាស៊ីនស្វ័យប្រវត្តិកាត់រួច។",
+      },
+    },
+  ],
+
+  /* HÌNH 27 — Thiết bị phòng xét nghiệm, tính từ trái sang phải */
+  labEquipment: [
+    {
+      id: "labBiochem",
+      yaw: 216,
+      pitch: -26,
+      name: {
+        vi: "Máy phân tích sinh hoá bán tự động",
+        en: "Semi-automatic biochemistry analyser",
+        km: "ម៉ាស៊ីនវិភាគជីវគីមីពាក់កណ្តាលស្វ័យប្រវត្តិ",
+      },
+      desc: {
+        vi: "Đo các chỉ số sinh hoá trong máu (đường huyết, men gan, chức năng thận…) nhằm đảm bảo bệnh nhân đủ điều kiện sức khoẻ trước khi phẫu thuật.",
+        en: "Measures blood biochemistry (glucose, liver enzymes, kidney function…) to confirm the patient is fit for surgery.",
+        km: "វាស់សូចនាករជីវគីមីក្នុងឈាម ដើម្បីធានាសុខភាពអ្នកជំងឺមុនវះកាត់។",
+      },
+    },
+    {
+      id: "labCentrifuge",
+      yaw: 263,
+      pitch: -31,
+      name: {
+        vi: "Máy ly tâm",
+        en: "Centrifuge",
+        km: "ម៉ាស៊ីនចំហុយ",
+      },
+      desc: {
+        vi: "Quay ống nghiệm ở tốc độ cao để tách huyết thanh/huyết tương ra khỏi tế bào máu, phục vụ cho việc chạy mẫu trên máy sinh hoá bên cạnh.",
+        en: "Spins test tubes at high speed to separate serum/plasma from blood cells for the biochemistry analyser next to it.",
+        km: "បង្វិលដបសាកវ៉ែនតាក្នុងល្បឿនលឿន ដើម្បីបំបែកសេរ៉ូម/ប្លាស្មាចេញពីកោសិកាឈាម។",
+      },
+    },
+    {
+      id: "labHaematology",
+      yaw: 300,
+      pitch: -27,
+      name: {
+        vi: "Máy xét nghiệm huyết học tự động",
+        en: "Automated haematology analyser",
+        km: "ម៉ាស៊ីនវិភាគឈាមស្វ័យប្រវត្តិ",
+      },
+      desc: {
+        vi: "Phân tích công thức máu tổng quát (hồng cầu, bạch cầu, tiểu cầu…) để tầm soát thiếu máu, nhiễm trùng hoặc rối loạn đông máu trước phẫu thuật.",
+        en: "Runs a complete blood count (red cells, white cells, platelets…) to screen for anaemia, infection or clotting disorders before surgery.",
+        km: "វិភាគរូបមន្តឈាមទូទៅ ដើម្បីคัดกรองភាពស្លេកស្លាំង ការឆ្លងមេរោគ ឬបញ្ហាកកឈាមមុនវះកាត់។",
+      },
+    },
+  ],
+
+  /* HÌNH 38 — Thiết bị phòng khám 1 */
+  examRoom1Equipment: [
+    {
+      id: "exam1LaserSlit",
+      yaw: 166,
+      pitch: -14,
+      name: {
+        vi: "Máy sinh hiển vi tích hợp laser",
+        en: "Slit lamp with integrated laser",
+        km: "ម៉ាស៊ីនពិនិត្យភ្នែកជាមួយឡាស៊ែរ",
+      },
+      desc: {
+        vi: "Kết hợp kính hiển vi phóng đại với tia laser hội tụ, giúp bác sĩ vừa khám vừa điều trị trực tiếp các bệnh lý mắt (đục bao sau sau mổ cườm, bệnh võng mạc, glaucoma) ngay tại ghế khám.",
+        en: "Combines a magnifying microscope with a focused laser so the doctor can examine and treat eye conditions directly (posterior capsule opacification after cataract surgery, retinal disease, glaucoma) at the exam chair.",
+        km: "រួមបញ្ចូលមីក្រូទស្សន៍ពង្រីកជាមួយឡាស៊ែរ ដើម្បីឱ្យវេជ្ជបណ្ឌិតពិនិត្យ និងព្យាបាលជំងឺភ្នែកដោយផ្ទាល់នៅកៅអីពិនិត្យ។",
+      },
+    },
+  ],
+
+  /* HÌNH 43 — Thiết bị phòng khúc xạ 1 */
+  refractionRoom1Equipment: [
+    {
+      id: "ref1Autorefractor",
+      yaw: 88,
+      pitch: -18,
+      name: {
+        vi: "Máy đo khúc xạ tự động",
+        en: "Automatic refractor",
+        km: "ម៉ាស៊ីនវាស់កម្រិតភ្នែកស្វ័យប្រវត្តិ",
+      },
+      desc: {
+        vi: "Kèm bộ bàn ghế khám mắt, dùng để đo nhanh độ cận, viễn, loạn thị và độ cong giác mạc trước khi người bệnh đeo thử kính điều chỉnh thị lực.",
+        en: "With its examination chair and table, it quickly measures myopia, hyperopia, astigmatism and corneal curvature before trial lenses are fitted.",
+        km: "ជាមួយតុ និងកៅអីពិនិត្យ វាស់យ៉ាងរហ័សនូវមីញ៉ូប ឡុងភ្នែក សាយឡាំង និងភាពកោងកែវភ្នែក មុនពេលសាកវ៉ែនតា។",
+      },
+    },
+    {
+      id: "ref1Lensmeter",
+      yaw: 74,
+      pitch: -26,
+      name: {
+        vi: "Máy đo độ kính điện tử",
+        en: "Electronic lensmeter",
+        km: "ម៉ាស៊ីនវាស់កម្រិតកញ្ចក់អេឡិចត្រូនិក",
+      },
+      desc: {
+        vi: "Đặt trên bàn, kiểm tra chính xác số độ cận, viễn, loạn thị và tìm tâm kính của tròng kính cũ hoặc tròng kính mới trước khi cắt lắp vào gọng.",
+        en: "Sits on the desk and precisely verifies the prescription and optical centre of old or new lenses before they are cut to fit a frame.",
+        km: "ដាក់លើតុ ពិនិត្យកម្រិតវ៉ែនតា និងរកចំណុចកណ្តាលកញ្ចក់ចាស់ ឬថ្មី មុនពេលកាត់ដាក់ស៊ុម។",
+      },
+    },
+    {
+      id: "ref1Chart",
+      yaw: 32,
+      pitch: -8,
+      name: {
+        vi: "Màn hình đo thị lực gắn tường",
+        en: "Wall-mounted vision chart",
+        km: "អេក្រង់វាស់ភ្ជាប់ភ្នែកជាប់ជញ្ជាំង",
+      },
+      desc: {
+        vi: "Hiển thị bảng chữ, số hoặc hình ảnh kiểm tra độ sắc nét của mắt từ xa cho người bệnh trong phòng khám mắt.",
+        en: "Displays letters, numbers or pictures to test distance visual acuity for patients in the eye clinic.",
+        km: "បង្ហាញអក្សរ លេខ ឬរូបភាព សម្រាប់វាស់ភាពច្បាស់នៃភ្នែកពីចម្ងាយ។",
+      },
+    },
+  ],
+
+  /* HÌNH 49 — Thiết bị chẩn đoán 1: sinh hiển vi khám mắt kỹ thuật số */
+  imagingEquipment1: [
+    {
+      id: "imgDigitalSlit",
+      yaw: 0,
+      pitch: -16,
+      name: {
+        vi: "Sinh hiển vi khám mắt kỹ thuật số",
+        en: "Digital slit lamp",
+        km: "ម៉ាស៊ីនពិនិត្យភ្នែកឌីជីថល",
+      },
+      desc: {
+        vi: "Phóng đại, soi rõ các lớp cấu trúc mắt và ghi lại hình ảnh để hỗ trợ chẩn đoán.",
+        en: "Magnifies and captures images of the eye's layers to support diagnosis.",
+        km: "ពង្រីក និងថតរូបស្រទាប់ភ្នែក ដើម្បីជួយរោគវិនិច្ឆ័យ។",
+      },
+    },
+  ],
+
+  /* HÌNH 50 — Thiết bị chẩn đoán 2: sinh hiển vi khám mắt gắn tia la-de */
+  imagingEquipment2: [
+    {
+      id: "imgLaserSlit",
+      yaw: 0,
+      pitch: -16,
+      name: {
+        vi: "Sinh hiển vi khám mắt gắn tia la-de",
+        en: "Slit lamp with laser",
+        km: "ម៉ាស៊ីនពិនិត្យភ្នែកជាមួយឡាស៊ែរ",
+      },
+      desc: {
+        vi: "Phóng đại cấu trúc mắt và chiếu tia sáng hội tụ để điều trị trực tiếp các bệnh lý mắt ngay tại ghế khám.",
+        en: "Magnifies eye structures and delivers a focused beam to treat eye conditions directly at the exam chair.",
+        km: "ពង្រីករចនាសម្ព័ន្ធភ្នែក និងបញ្ចាំងពន្លឺបង្រួម ដើម្បីព្យាបាលជំងឺភ្នែកដោយផ្ទាល់។",
+      },
+    },
+  ],
+
+  /* HÌNH 51 — Thiết bị chẩn đoán 3: máy đo bản đồ giác mạc */
+  imagingEquipment3: [
+    {
+      id: "imgTopographer",
+      yaw: 0,
+      pitch: -16,
+      name: {
+        vi: "Máy đo bản đồ giác mạc",
+        en: "Corneal topographer",
+        km: "ម៉ាស៊ីនធ្វើផែនទីកែវភ្នែក",
+      },
+      desc: {
+        vi: "Đo và lập bản đồ độ cong, độ đều của bề mặt giác mạc để tầm soát bệnh lý hoặc chuẩn bị phẫu thuật khúc xạ / đặt kính.",
+        en: "Maps corneal curvature and regularity to screen for disease or prepare refractive surgery / lens fitting.",
+        km: "វាស់ និងធ្វើផែនទីភាពកោង និងភាពស្មើនៃកែវភ្នែក ដើម្បីคัดกรองជំងឺ ឬត្រៀមវះកាត់ភ្នែក។",
+      },
+    },
+  ],
+
+  /* HÌNH 52 — Thiết bị chẩn đoán 4: máy chụp cắt lớp cố kết quang học (OCT) */
+  imagingEquipment4: [
+    {
+      id: "imgOct",
+      yaw: 0,
+      pitch: -16,
+      name: {
+        vi: "Máy chụp cắt lớp cố kết quang học (OCT)",
+        en: "Optical coherence tomography (OCT)",
+        km: "ម៉ាស៊ីនថតកាត់ស្រទាប់អុបទិក (OCT)",
+      },
+      desc: {
+        vi: "Soi và chụp cắt lớp các lớp mô sâu như võng mạc, gai thị và giác mạc.",
+        en: "Images and cross-sections deep tissue layers such as the retina, optic disc and cornea.",
+        km: "ពិនិត្យ និងថតកាត់ស្រទាប់ជាលិកាជ្រៅ ដូចជារីទីណា និងកែវភ្នែក។",
+      },
+    },
+  ],
+
+  /* HÌNH 53 — Thiết bị chẩn đoán 5: máy chụp đáy mắt */
+  imagingEquipment5: [
+    {
+      id: "imgFundus",
+      yaw: 0,
+      pitch: -16,
+      name: {
+        vi: "Máy chụp đáy mắt",
+        en: "Fundus camera",
+        km: "ម៉ាស៊ីនថតបាតភ្នែក",
+      },
+      desc: {
+        vi: "Chụp ảnh chi tiết võng mạc và dây thần kinh thị giác phía sau mắt để tầm soát bệnh lý; đi cùng xe đẩy máy tính, máy in kết quả, cây truyền dịch và giường khám phía sau.",
+        en: "Captures detailed images of the retina and optic nerve at the back of the eye for screening; paired with a computer cart, results printer, IV stand and exam bed behind.",
+        km: "ថតរូបលម្អិតរបស់រីទីណា និងសរសៃប្រសាទភ្នែក ដើម្បីคัดกรองជំងឺ។",
+      },
+    },
+  ],
+
+
+  /* HÌNH 18 — Thiết bị phòng bệnh nhân 1 (máy nằm vắt qua mép nối ảnh, yaw ≈ 191°) */
+  patientRoom1Equipment: [
+    {
+      id: "p1Slit",
+      yaw: 191,
+      pitch: -40,
+      name: {
+        vi: "Máy sinh hiển vi khám mắt",
+        en: "Slit lamp",
+        km: "ម៉ាស៊ីនពិនិត្យភ្នែក",
+      },
+      desc: {
+        vi: "Dùng đèn khe sáng hẹp kết hợp kính phóng đại để bác sĩ soi rõ các cấu trúc mắt, phát hiện tổn thương, dị vật, viêm nhiễm, đục thuỷ tinh thể hoặc theo dõi hậu phẫu.",
+        en: "Uses a narrow slit beam with a magnifying lens so the doctor can inspect eye structures and detect injury, foreign bodies, infection, cataract or post-operative progress.",
+        km: "ប្រើពន្លឺស្តើងរួមនឹងកញ្ចក់ពង្រីក ដើម្បីពិនិត្យរចនាសម្ព័ន្ធភ្នែក និងរកដំបៅ វត្ថុបរទេស ការឆ្លងមេរោគ ឬតាមដានក្រោយវះកាត់។",
+      },
+    },
+  ],
+
+  /* HÌNH 55 — Thiết bị phòng tiểu phẫu */
+  minorSurgeryEquipment: [
+    {
+      id: "minorMicroscope",
+      yaw: 8,
+      pitch: -14,
+      name: {
+        vi: "Kính hiển vi phẫu thuật mắt",
+        en: "Ophthalmic surgical microscope",
+        km: "មីក្រូទស្សន៍វះកាត់ភ្នែក",
+      },
+      desc: {
+        vi: "Gắn trên cánh tay đòn, phóng đại cực rõ vùng mắt để bác sĩ thực hiện các ca tiểu phẫu tinh xảo ngay trên giường nằm bên cạnh xe dụng cụ y tế.",
+        en: "Mounted on an articulated arm, it gives a highly magnified view of the eye so the doctor can perform delicate minor surgery on the bed beside the instrument trolley.",
+        km: "ដំឡើងលើដៃទ្រទ្រង់ ពង្រីកភ្នែកយ៉ាងច្បាស់ ដើម្បីឱ្យវេជ្ជបណ្ឌិតធ្វើការវះកាត់តូចដ៏ល្អិតល្អន់។",
+      },
+    },
+  ],
+};
+
+function getDeviceMachines(sceneId: SceneId): DeviceMachine[] {
+  return TOUR_DEVICE_MACHINES[sceneId] || [];
+}
+
 function isValidSceneId(id: string): id is SceneId {
   return id === "outdoor" || id in TOUR_SCENE_PUBLIC_IDS;
 }
@@ -546,6 +911,10 @@ function findHotspotById(spotId: string): Hotspot | undefined {
 function createHotspotMarkerHtml(spot: Hotspot, locale: Locale = "vi"): string {
   const labelText = spot.label[locale] || spot.label.vi || "";
   const safeTitle = labelText.replace(/"/g, "&quot;");
+  /** Chấm mô tả máy (id `<scene>-m-<machine>`) tô màu khác để phân biệt với chấm điều hướng. */
+  if (spot.id.includes("-m-") && !spot.targetSceneId) {
+    return `<div class="immersive360-spot-dot immersive360-spot-dot-device" title="${safeTitle}"></div>`;
+  }
   return `<div class="immersive360-spot-dot" title="${safeTitle}"></div>`;
 }
 
@@ -746,6 +1115,12 @@ export default function ExperienceImmersiveOutdoor({
   const editModeRef = useRef(false);
   const [editingSpot, setEditingSpot] = useState<{ sceneId: SceneId; to: SceneId } | null>(null);
   const editingSpotRef = useRef<{ sceneId: SceneId; to: SceneId } | null>(null);
+  /** Chấm MÁY đang chọn để chỉnh tay (khoá `sceneId|m:<machineId>`). */
+  const [editingMachine, setEditingMachine] = useState<{
+    sceneId: SceneId;
+    machineId: string;
+  } | null>(null);
+  const editingMachineRef = useRef<{ sceneId: SceneId; machineId: string } | null>(null);
   /** Toạ độ ĐÃ LƯU xuống file (committed). */
   const [hotspotOverrides, setHotspotOverrides] = useState<
     Record<string, { yaw: number; pitch: number }>
@@ -969,10 +1344,28 @@ export default function ExperienceImmersiveOutdoor({
           }
         : fallback;
     });
+    /**
+     * Chấm mô tả TỪNG MÁY (rê chuột là hiện card, không điều hướng).
+     * Marker id dạng `<sceneId>-m-<machineId>`, không có targetSceneId nên
+     * `openSpot` chỉ hiện card chứ không gọi goToScene.
+     */
+    const machineSpots: Hotspot[] = getDeviceMachines(sceneId).map((m) => {
+      /** Toạ độ canh tay lưu chung file override, khoá `<sceneId>|m:<machineId>`. */
+      const saved = coordOverrides[`${sceneId}|m:${m.id}`];
+      return {
+        id: `${sceneId}-m-${m.id}`,
+        yaw: `${(saved ? saved.yaw : m.yaw).toFixed(2)}deg`,
+        pitch: `${(saved ? saved.pitch : m.pitch).toFixed(2)}deg`,
+        label: m.name,
+        note: m.desc,
+      };
+    });
+
+    const allSpots = [...spots, ...machineSpots];
     if (IS_FLOOR_4_LOCKED) {
-      return spots.filter((s) => !s.targetSceneId || !isFloor4Scene(s.targetSceneId));
+      return allSpots.filter((s) => !s.targetSceneId || !isFloor4Scene(s.targetSceneId));
     }
-    return spots;
+    return allSpots;
   };
   const getActiveSpotById = (spotId: string) =>
     getSceneHotspots(activeSceneIdRef.current).find(
@@ -1012,8 +1405,10 @@ export default function ExperienceImmersiveOutdoor({
       const sceneMarkers = getSceneHotspots(sceneId).map((spot) => {
         const isBeingEdited =
           editModeRef.current &&
-          editingSpotRef.current?.sceneId === sceneId &&
-          editingSpotRef.current?.to === spot.targetSceneId;
+          ((editingSpotRef.current?.sceneId === sceneId &&
+            editingSpotRef.current?.to === spot.targetSceneId) ||
+            (editingMachineRef.current?.sceneId === sceneId &&
+              `${sceneId}-m-${editingMachineRef.current.machineId}` === spot.id));
         return {
           id: spot.id,
           position: { yaw: spot.yaw, pitch: spot.pitch },
@@ -1065,6 +1460,19 @@ export default function ExperienceImmersiveOutdoor({
     if (now - editActionGuardRef.current < 250) return;
     editActionGuardRef.current = now;
     const sceneId = activeSceneIdRef.current;
+    /** Chấm MÁY: id `<sceneId>-m-<machineId>` — chọn để kéo chỉnh tay. */
+    const machinePrefix = `${sceneId}-m-`;
+    if (markerId.startsWith(machinePrefix)) {
+      const machineId = markerId.slice(machinePrefix.length);
+      if (!getDeviceMachines(sceneId).some((m) => m.id === machineId)) return;
+      editingMachineRef.current = { sceneId, machineId };
+      setEditingMachine({ sceneId, machineId });
+      editingSpotRef.current = null;
+      setEditingSpot(null);
+      const v0 = viewerRef.current;
+      if (v0) applySceneMarkers(v0, sceneId);
+      return;
+    }
     const prefix = `${sceneId}-to-`;
     if (!markerId.startsWith(prefix)) return;
     const to = markerId.slice(prefix.length) as SceneId;
@@ -1072,6 +1480,8 @@ export default function ExperienceImmersiveOutdoor({
     if (!spot) return;
     editingSpotRef.current = { sceneId, to };
     setEditingSpot({ sceneId, to });
+    editingMachineRef.current = null;
+    setEditingMachine(null);
     const v = viewerRef.current;
     if (v) applySceneMarkers(v, sceneId);
   };
@@ -1105,6 +1515,16 @@ export default function ExperienceImmersiveOutdoor({
    * Chỉ ghi vào trạng thái CHỜ LƯU — bấm nút LƯU mới ghi file.
    */
   const placeEditingSpot = (yaw: number, pitch: number) => {
+    const machine = editingMachineRef.current;
+    if (machine) {
+      pendingCoordsRef.current[`${machine.sceneId}|m:${machine.machineId}`] = {
+        yaw,
+        pitch,
+      };
+      setSaveState("dirty");
+      recomputeEffective();
+      return;
+    }
     const target = editingSpotRef.current;
     if (!target) return;
     pendingCoordsRef.current[`${target.sceneId}|${target.to}`] = { yaw, pitch };
@@ -1202,7 +1622,9 @@ export default function ExperienceImmersiveOutdoor({
         exits?: Record<string, SceneId[]>;
       } | null = null;
       for (const [key, val] of Object.entries(pendingCoordsRef.current)) {
-        const [sceneId, to] = key.split("|");
+        const sep = key.indexOf("|");
+        const sceneId = key.slice(0, sep);
+        const to = key.slice(sep + 1);
         const res = await fetch("/api/tour-hotspots", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1227,7 +1649,9 @@ export default function ExperienceImmersiveOutdoor({
         last = json;
       }
       for (const key of Array.from(pendingDeleteCoordsRef.current)) {
-        const [sceneId, to] = key.split("|");
+        const sep = key.indexOf("|");
+        const sceneId = key.slice(0, sep);
+        const to = key.slice(sep + 1);
         const res = await fetch("/api/tour-hotspots", {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
@@ -1259,14 +1683,23 @@ export default function ExperienceImmersiveOutdoor({
    * Huỷ pending nếu có, rồi xoá override đã lưu trên file (nếu có).
    */
   const resetEditingSpot = async () => {
-    const target = editingSpotRef.current;
-    if (!target) return;
-    delete pendingCoordsRef.current[`${target.sceneId}|${target.to}`];
+    const machine = editingMachineRef.current;
+    const targetKey = machine
+      ? `${machine.sceneId}|m:${machine.machineId}`
+      : editingSpotRef.current
+        ? `${editingSpotRef.current.sceneId}|${editingSpotRef.current.to}`
+        : null;
+    if (!targetKey) return;
+    delete pendingCoordsRef.current[targetKey];
+    const sep = targetKey.indexOf("|");
     try {
       const res = await fetch("/api/tour-hotspots", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sceneId: target.sceneId, to: target.to }),
+        body: JSON.stringify({
+          sceneId: targetKey.slice(0, sep),
+          to: targetKey.slice(sep + 1),
+        }),
       });
       const json = await res.json();
       if (res.ok && json?.ok) {
@@ -1555,8 +1988,14 @@ export default function ExperienceImmersiveOutdoor({
       pitch: degStringToRad(spot.pitch),
     });
     if (!point) return;
+    /** Card mô tả máy dài hơn card điều hướng → ước lượng hộp lớn hơn để không tràn đáy. */
+    const isMachineCard = Boolean(
+      getDeviceMachines(activeSceneIdRef.current).find(
+        (m) => `${activeSceneIdRef.current}-m-${m.id}` === spot.id,
+      ),
+    );
     const boxWidth = 320;
-    const boxHeight = 140;
+    const boxHeight = isMachineCard ? 300 : 140;
     const margin = 12;
     const maxX = Math.max(
       margin,
@@ -1767,6 +2206,7 @@ export default function ExperienceImmersiveOutdoor({
       }
       if (editModeRef.current) {
         placeEditingSpot(yaw, pitch);
+        return;
       }
     };
 
@@ -1949,7 +2389,8 @@ export default function ExperienceImmersiveOutdoor({
                 CHẾ ĐỘ SỬA ĐIỂM CHẠM (?edit=1)
               </div>
               <div style={{ opacity: 0.85 }}>
-                B1: bấm vào chấm cần sửa (chấm sẽ thành màu cam ✎).
+                B1: bấm vào chấm cần sửa (chấm sẽ thành màu cam ✎) — chấm xanh
+                dương là chuyển cảnh, chấm ngọc là mô tả máy.
               </div>
               <div style={{ opacity: 0.85 }}>
                 B2: bấm vào ảnh ở vị trí thật của cửa — chấm chạy theo.
@@ -1957,7 +2398,51 @@ export default function ExperienceImmersiveOutdoor({
               <div style={{ opacity: 0.85 }}>
                 B3: bấm <strong>LƯU</strong> để ghi xuống file cho chắc.
               </div>
-              {editingSpot ? (
+              {editingMachine ? (
+                (() => {
+                  const machine = getDeviceMachines(editingMachine.sceneId).find(
+                    (m) => m.id === editingMachine.machineId,
+                  );
+                  const key = `${editingMachine.sceneId}|m:${editingMachine.machineId}`;
+                  const pending = pendingCoords[key];
+                  const committed = hotspotOverrides[key];
+                  return (
+                    <>
+                      <div style={{ margin: "6px 0 2px", color: "#5eead4" }}>
+                        Đang sửa chấm MÁY: {machine?.name.vi ?? editingMachine.machineId}
+                      </div>
+                      <div style={{ opacity: 0.85 }}>
+                        Cảnh: {TOUR_SCENE_LABELS[editingMachine.sceneId].vi} · bấm vào
+                        đúng máy trên ảnh để đặt lại chấm.
+                      </div>
+                      <div style={{ opacity: 0.75, marginTop: 4 }}>
+                        {pending
+                          ? `đang chờ LƯU: yaw ${pending.yaw} · pitch ${pending.pitch}`
+                          : committed
+                            ? `đã lưu: yaw ${committed.yaw} · pitch ${committed.pitch}`
+                            : "còn toạ độ mặc định (chưa canh)"}
+                      </div>
+                      <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "center" }}>
+                        <button type="button" onClick={() => void resetEditingSpot()} style={editBtnStyle}>
+                          Reset vị trí
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            editingMachineRef.current = null;
+                            setEditingMachine(null);
+                            const v = viewerRef.current;
+                            if (v) applySceneMarkers(v, activeSceneIdRef.current);
+                          }}
+                          style={editBtnStyle}
+                        >
+                          Bỏ chọn
+                        </button>
+                      </div>
+                    </>
+                  );
+                })()
+              ) : editingSpot ? (
                 <>
                   <div style={{ margin: "6px 0 2px", color: "#fdba74" }}>
                     Đang sửa: {TOUR_SCENE_LABELS[editingSpot.sceneId].vi}
@@ -2256,19 +2741,36 @@ export default function ExperienceImmersiveOutdoor({
               )}
             </div>
           )}
-          {activeSpotId && (
-            <aside
-              className="immersive360-info immersive360-info-modern"
-              style={
-                spotCardPos
-                  ? { left: `${spotCardPos.x}px`, top: `${spotCardPos.y}px` }
-                  : undefined
-              }
-            >
-              <h2>{getActiveSpotById(activeSpotId)?.label[locale]}</h2>
-              <p>{getActiveSpotById(activeSpotId)?.note[locale]}</p>
-            </aside>
-          )}
+          {activeSpotId &&
+            (() => {
+              const spot = getActiveSpotById(activeSpotId);
+              if (!spot) return null;
+              const isMachineSpot = spot.id.includes("-m-") && !spot.targetSceneId;
+              const posStyle = spotCardPos
+                ? { left: `${spotCardPos.x}px`, top: `${spotCardPos.y}px` }
+                : undefined;
+
+              return (
+                <aside
+                  className={`immersive360-info immersive360-info-modern${
+                    isMachineSpot ? " immersive360-device-pop" : ""
+                  }`}
+                  style={posStyle}
+                >
+                  {isMachineSpot && (
+                    <span className="immersive360-device-pop-tag">
+                      {locale === "vi"
+                        ? "Thiết bị"
+                        : locale === "en"
+                          ? "Equipment"
+                          : "ឧបករណ៍"}
+                    </span>
+                  )}
+                  <h2>{spot.label[locale]}</h2>
+                  <p>{spot.note[locale]}</p>
+                </aside>
+              );
+            })()}
         </div>
       </div>
       <ExperienceSidebar
