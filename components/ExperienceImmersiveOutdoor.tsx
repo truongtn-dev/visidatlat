@@ -1700,16 +1700,25 @@ export default function ExperienceImmersiveOutdoor({
 
   const getSceneSrc = (sceneId: SceneId) => {
     if (sceneId === "outdoor") return outdoorSrcRef.current;
+    /**
+     * Trả ảnh đúng độ phân giải gốc đã upload (5760×2880) và để Cloudinary tự
+     * chọn định dạng/nén (`f_auto,q_auto` → WebP/AVIF cho trình duyệt hỗ trợ).
+     *
+     * Trước đây ép `w_4096,q_100,f_jpg`: vừa hạ 29% điểm ảnh (mờ hơn khi màn
+     * hình rộng) vừa phình file vì q_100. Đo thực tế 3 ảnh (KB):
+     *   cũ 4096/q_100/jpg : 4235 · 2577 · 2665
+     *   mới 5760/f_auto   : 1461 ·  808 ·  737   ← đang dùng
+     */
     return (
       resolveExperienceImage(
         TOUR_SCENE_PUBLIC_IDS[sceneId],
         outdoorSrcRef.current,
         {
-          width: 4096,
-          height: 2048,
+          width: 5760,
+          height: 2880,
           crop: "fill",
-          quality: 100,
-          format: "jpg",
+          quality: "auto",
+          format: "auto",
         },
       ) || outdoorSrcRef.current
     );

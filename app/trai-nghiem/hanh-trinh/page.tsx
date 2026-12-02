@@ -56,11 +56,16 @@ export default function ExperienceImmersivePage() {
     outdoor.cloudinaryPublicId,
     outdoor.media,
     {
-      width: 4096,
-      height: 2048,
+      /**
+       * Ảnh mở đầu tour: giữ đúng độ phân giải gốc 5760×2880 + để Cloudinary
+       * tự chọn định dạng/nén (`f_auto,q_auto`). Cấu hình cũ ép 4096×2048 q_100
+       * jpg vừa mất 29% điểm ảnh vừa phình file (đo thực tế tới 4.2MB).
+       */
+      width: 5760,
+      height: 2880,
       crop: "fill",
-      quality: 100,
-      format: "jpg",
+      quality: "auto",
+      format: "auto",
     },
   );
 
