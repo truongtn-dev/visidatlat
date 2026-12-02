@@ -17,7 +17,8 @@
     ],
     "insideOpticalDesk": [
       "opticalEquipment",
-      "opticalEquipment"
+      "opticalEquipment",
+      "outsideOpticalDesk"
     ],
     "opticalEquipment": [
       "porch",
@@ -307,6 +308,11 @@
       "elevatorFloor2",
       "elevatorFloor3",
       "elevatorFloor4"
+    ],
+    "outsideOpticalDesk": [
+      "porch",
+      "insideOpticalDesk",
+      "outsideMainLobby"
     ]
   },
   "outdoor|porch": {
@@ -414,8 +420,8 @@
     "pitch": 13.92
   },
   "elevatorFloor1|elevatorB1": {
-    "yaw": 350.96,
-    "pitch": 4.86
+    "yaw": 346.63,
+    "pitch": 4.97
   },
   "elevatorFloor1|elevatorFloor2": {
     "yaw": 345.4,
@@ -1106,83 +1112,95 @@
     "pitch": -0.66
   },
   "opticalEquipment|m:opticalEdger": {
-    "yaw": 44.31,
-    "pitch": -13.3
+    "yaw": 39.13,
+    "pitch": -18.16
   },
   "opticalEquipment|m:opticalScanner": {
-    "yaw": 66.13,
-    "pitch": -26.58
+    "yaw": 59.12,
+    "pitch": -33.15
   },
   "opticalEquipment|m:opticalHeater": {
-    "yaw": 79.19,
-    "pitch": -33.57
+    "yaw": 77.95,
+    "pitch": -41.86
   },
   "opticalEquipment|m:opticalLensmeter": {
-    "yaw": 90.79,
-    "pitch": -25.35
+    "yaw": 90.19,
+    "pitch": -30.94
   },
   "opticalEquipment|m:opticalBlocker": {
-    "yaw": 109.3,
-    "pitch": -32.59
+    "yaw": 113.21,
+    "pitch": -39.6
   },
   "opticalEquipment|m:opticalHandEdger": {
-    "yaw": 122.27,
-    "pitch": -23.05
+    "yaw": 128.64,
+    "pitch": -32.02
   },
   "examRoom1Equipment|m:exam1LaserSlit": {
-    "yaw": 6.52,
-    "pitch": -0.89
+    "yaw": 13.88,
+    "pitch": -0.87
   },
   "labEquipment|m:labBiochem": {
-    "yaw": 43.04,
-    "pitch": -21.62
+    "yaw": 35.55,
+    "pitch": -25.32
   },
   "labEquipment|m:labCentrifuge": {
-    "yaw": 80.32,
-    "pitch": -23.1
+    "yaw": 80.44,
+    "pitch": -31.13
   },
   "labEquipment|m:labHaematology": {
-    "yaw": 112.53,
-    "pitch": -11.07
+    "yaw": 116.87,
+    "pitch": -15.86
   },
   "patientRoom1Equipment|m:p1Slit": {
-    "yaw": 176.76,
-    "pitch": -9.37
+    "yaw": 178.06,
+    "pitch": -19.13
   },
   "minorSurgeryEquipment|m:minorMicroscope": {
-    "yaw": 239.61,
-    "pitch": -20.59
+    "yaw": 230.86,
+    "pitch": -32.3
   },
   "refractionRoom1Equipment|m:ref1Chart": {
-    "yaw": 164.18,
-    "pitch": 1.33
+    "yaw": 164.13,
+    "pitch": -3.2
   },
   "refractionRoom1Equipment|m:ref1Lensmeter": {
-    "yaw": 137.41,
-    "pitch": -5.38
+    "yaw": 137.37,
+    "pitch": -2.66
   },
   "refractionRoom1Equipment|m:ref1Autorefractor": {
-    "yaw": 93.91,
-    "pitch": -5.7
+    "yaw": 93.99,
+    "pitch": -10.84
   },
   "imagingEquipment1|m:imgDigitalSlit": {
-    "yaw": 267.96,
-    "pitch": -9.19
+    "yaw": 277.06,
+    "pitch": -10.25
   },
   "imagingEquipment2|m:imgLaserSlit": {
-    "yaw": 188.65,
-    "pitch": -11.67
+    "yaw": 140.56,
+    "pitch": -21.97
   },
   "imagingEquipment3|m:imgTopographer": {
     "yaw": 151.71,
     "pitch": -12.37
   },
   "imagingEquipment4|m:imgOct": {
-    "yaw": 120.66,
-    "pitch": -8.56
+    "yaw": 118.65,
+    "pitch": -14.58
   },
   "imagingEquipment5|m:imgFundus": {
-    "yaw": 104.65,
-    "pitch": -10.94
+    "yaw": 101.72,
+    "pitch": -22.17
+  },
+  "insideOpticalDesk|outsideOpticalDesk": {
+    "yaw": 173.49,
+    "pitch": -6.78
+  },
+  "outsideOpticalDesk|porch": {
+    "yaw": 96.23,
+    "pitch": -7.36
+  },
+  "outsideOpticalDesk|outsideMainLobby": {
+    "yaw": 24.41,
+    "pitch": -1.28
   }
 }

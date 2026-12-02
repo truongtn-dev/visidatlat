@@ -193,6 +193,315 @@ const TOUR_SCENE_LABELS: Record<SceneId, Record<Locale, string>> = {
 };
 
 /**
+ * Phụ đề hiển thị trong bong bóng khi rê/chạm vào **điểm chạm chuyển cảnh** —
+ * mỗi entry mô tả không gian của cảnh ĐÍCH (giống tour Sóc Trăng).
+ * Điểm chạm thiết bị (`*-m-*`) không dùng bảng này, chúng có `desc` riêng.
+ */
+const TOUR_SCENE_CAPTIONS: Record<SceneId, Record<Locale, string>> = {
+  outdoor: {
+    vi: "Khu vực mặt tiền bệnh viện, nơi quý khách bắt đầu hành trình tham quan 360° và làm quen với không gian của Bệnh viện Mắt VISI Đà Lạt.",
+    en: "The hospital frontage, where your 360° tour begins and you get to know the spaces of VISI Da Lat Eye Hospital.",
+    km: "តំបន់មុខមន្ទីរពេទ្យ ជាកន្លែងដែលលោកអ្នកចាប់ផ្តើមដំណើរទស្សនា 360° និងស្គាល់បរិវេណនៃមន្ទីរពេទ្យភ្នែក VISI ដាឡាត់។",
+  },
+  // --- Tầng 1 ---
+  porch: {
+    vi: "Hiên trước cửa là không gian đệm trước khi bước vào khu tiếp đón, thuận tiện để người bệnh và người nhà dừng chân, sắp xếp giấy tờ trước khi vào trong.",
+    en: "The front porch is a buffer space before the reception area — a convenient spot for patients and families to pause and prepare their paperwork.",
+    km: "រានហាលមុខទ្វារ ជាចន្លោះសម្រាប់ឈប់សម្រាកមុនពេលចូលទៅកាន់តំបន់ទទួលភ្ញៀវ ងាយស្រួលសម្រាប់អ្នកជំងឺ និងក្រុមគ្រួសារ។",
+  },
+  outsideOpticalDesk: {
+    vi: "Khu vực trước cửa quầy kính, nơi quý khách được tư vấn ban đầu về gọng kính, tròng kính và các giải pháp thị lực phù hợp.",
+    en: "In front of the optical counter, where you receive an initial consultation on frames, lenses and suitable vision solutions.",
+    km: "តំបន់មុខបញ្ជរវ៉ែនតា ដែលលោកអ្នកទទួលបានការប្រឹក្សាដំបូងអំពីស៊ុម កញ្ចក់ និងដំណោះស្រាយគំហើញសមស្រប។",
+  },
+  insideOpticalDesk: {
+    vi: "Bên trong quầy kính — không gian trưng bày và tư vấn kính, nơi chuyên viên khúc xạ đo đạc và hướng dẫn quý khách lựa chọn sản phẩm.",
+    en: "Inside the optical counter — a display and consultation space where refraction specialists measure and help you choose the right eyewear.",
+    km: "ខាងក្នុងបញ្ជរវ៉ែនតា — កន្លែងតាំងបង្ហាញ និងផ្តល់ប្រឹក្សា ដែលអ្នកជំនាញវាស់កម្រិតភ្នែកវាស់វែង និងណែនាំលោកអ្នកជ្រើសរើសវ៉ែនតា។",
+  },
+  opticalEquipment: {
+    vi: "Khu vực mài lắp kính với đầy đủ máy móc chuyên dụng để cắt, mài và lắp tròng kính chính xác theo từng đơn kính.",
+    en: "The lens grinding and fitting area, equipped with specialised machines to cut, edge and mount lenses precisely for each prescription.",
+    km: "កន្លែងកាត់ និងដំឡើងវ៉ែនតា ដែលមានម៉ាស៊ីនជំនាញគ្រប់គ្រាន់សម្រាប់កាត់ ខាត់ និងដំឡើងកញ្ចក់យ៉ាងជាក់លាក់។",
+  },
+  outsideMainLobby: {
+    vi: "Sảnh chính của bệnh viện, nơi quý khách bắt đầu hành trình trải nghiệm dịch vụ chăm sóc mắt chuyên nghiệp và tận tâm tại VISI.",
+    en: "The hospital's main lobby, where your journey into professional and dedicated eye care at VISI begins.",
+    km: "សាលធំនៃមន្ទីរពេទ្យ ជាកន្លែងដែលលោកអ្នកចាប់ផ្តើមបទពិសោធន៍សេវាថែទាំភ្នែកប្រកបដោយវិជ្ជាជីវៈ និងការយកចិត្តទុកដាក់នៅ VISI។",
+  },
+  checkinDesk: {
+    vi: "Quầy check-in tiếp nhận thông tin, xác nhận lịch hẹn và hướng dẫn quý khách đến đúng khoa phòng cần thăm khám.",
+    en: "The check-in desk registers your details, confirms appointments and guides you to the right department.",
+    km: "បញ្ជរចុះឈ្មោះទទួលព័ត៌មាន បញ្ជាក់ការណាត់ជួប និងណែនាំលោកអ្នកទៅកាន់ផ្នែកពិនិត្យត្រឹមត្រូវ។",
+  },
+  insidePharmacy: {
+    vi: "Nhà thuốc bệnh viện đạt chuẩn, cung cấp thuốc chuyên khoa mắt chính hãng cùng hướng dẫn sử dụng chi tiết từ dược sĩ.",
+    en: "The hospital pharmacy meets quality standards, supplying genuine ophthalmic medicines with detailed guidance from pharmacists.",
+    km: "ឱសថស្ថានមន្ទីរពេទ្យស្តង់ដារ ផ្តល់ឱសថឯកទេសភ្នែកពិតប្រាកដ ជាមួយការណែនាំប្រើប្រាស់យ៉ាងលម្អិតពីឱសថការី។",
+  },
+  waitingArea: {
+    vi: "Khu vực chờ rộng rãi, thoáng mát và đầy đủ tiện nghi, giúp quý khách thư giãn trong thời gian chờ đến lượt khám.",
+    en: "A spacious, airy and well-equipped waiting area so you can relax before your appointment.",
+    km: "តំបន់រង់ចាំធំទូលាយ ស្រឡះល្អ និងមានបរិក្ខារពេញលេញ ជួយឱ្យលោកអ្នកសម្រាកបានស្រួលពេលរង់ចាំពិនិត្យ។",
+  },
+  emergencyArea: {
+    vi: "Khu vực cấp cứu được bố trí riêng, tiếp nhận nhanh các trường hợp cấp cứu mắt và ưu tiên xử trí kịp thời.",
+    en: "The dedicated emergency area handles eye emergencies quickly and gives priority to timely treatment.",
+    km: "តំបន់សង្គ្រោះបន្ទាន់ដាក់ដោយឡែក ទទួលករណីភ្នែកបន្ទាន់បានរហ័ស និងផ្តល់អាទិភាពដល់ការព្យាបាលទាន់ពេល។",
+  },
+  elevatorFloor1: {
+    vi: "Thang máy tầng 1 kết nối các tầng chức năng của bệnh viện, giúp quý khách di chuyển nhanh chóng và thuận tiện.",
+    en: "The first-floor elevator connects the hospital's functional floors for quick, convenient movement.",
+    km: "ជណ្តើរយន្តជាន់ទី១ ភ្ជាប់ជាន់នានានៃមន្ទីរពេទ្យ ជួយឱ្យលោកអ្នកធ្វើដំណើរបានរហ័ស និងងាយស្រួល។",
+  },
+  // --- Tầng 2 ---
+  elevatorFloor2: {
+    vi: "Thang máy tầng 2 là điểm trung chuyển giữa các khu vực chuyên môn, thuận tiện cho người bệnh di chuyển trong quá trình khám.",
+    en: "The second-floor elevator is the interchange between specialised areas, making patient movement during examination easier.",
+    km: "ជណ្តើរយន្តជាន់ទី២ ជាចំណុចភ្ជាប់រវាងតំបន់ជំនាញនានា ងាយស្រួលសម្រាប់អ្នកជំងឺក្នុងអំឡុងពេលពិនិត្យ។",
+  },
+  // --- Tầng 3 ---
+  elevatorFloor3: {
+    vi: "Thang máy tầng 3 đưa quý khách đến các phòng bệnh, phòng xét nghiệm và khu vực điều trị của tầng.",
+    en: "The third-floor elevator takes you to patient rooms, the laboratory and the floor's treatment areas.",
+    km: "ជណ្តើរយន្តជាន់ទី៣ នាំលោកអ្នកទៅកាន់បន្ទប់អ្នកជំងឺ មន្ទីរពិសោធន៍ និងតំបន់ព្យាបាលនៃជាន់នេះ។",
+  },
+  lobbyFloor3: {
+    vi: "Sảnh tầng 3 là khu vực kết nối các phòng bệnh và phòng chức năng, có biển chỉ dẫn rõ ràng cho từng khu vực.",
+    en: "The third-floor lobby connects the patient rooms and functional areas, with clear signage for each zone.",
+    km: "សាលជាន់ទី៣ ភ្ជាប់បន្ទប់អ្នកជំងឺ និងបន្ទប់មុខងារ មានស្លាកណែនាំច្បាស់លាស់សម្រាប់តំបន់នីមួយៗ។",
+  },
+  lobbyFloor3Center: {
+    vi: "Khu vực giữa sảnh tầng 3, thuận tiện di chuyển sang các phòng bệnh hai bên và khu vực xét nghiệm.",
+    en: "The centre of the third-floor lobby, a convenient point to reach the patient rooms on both sides and the laboratory area.",
+    km: "កណ្តាលសាលជាន់ទី៣ ងាយស្រួលធ្វើដំណើរទៅបន្ទប់អ្នកជំងឺសងខាង និងតំបន់មន្ទីរពិសោធន៍។",
+  },
+  patientRoom1: {
+    vi: "Phòng bệnh nhân 1 được bố trí gọn gàng, sạch sẽ, đảm bảo không gian nghỉ ngơi thoải mái cho người bệnh trong thời gian lưu trú.",
+    en: "Patient Room 1 is tidy and clean, providing a comfortable resting space during the patient's stay.",
+    km: "បន្ទប់អ្នកជំងឺ ១ រៀបចំស្អាតបាត ធានាកន្លែងសម្រាកបានស្រួលសម្រាប់អ្នកជំងឺក្នុងអំឡុងពេលសម្រាកព្យាបាល។",
+  },
+  insidePatientRoom1: {
+    vi: "Bên trong phòng bệnh nhân 1 với đầy đủ tiện nghi chăm sóc, giường bệnh và không gian riêng tư cho người bệnh.",
+    en: "Inside Patient Room 1, with full care amenities, hospital beds and private space for the patient.",
+    km: "ខាងក្នុងបន្ទប់អ្នកជំងឺ ១ មានបរិក្ខារថែទាំពេញលេញ គ្រែអ្នកជំងឺ និងកន្លែងឯកជនសម្រាប់អ្នកជំងឺ។",
+  },
+  patientRoom1Equipment: {
+    vi: "Khu vực thiết bị phòng bệnh nhân 1, nơi đặt các máy móc phục vụ theo dõi và chăm sóc sau điều trị.",
+    en: "The equipment area of Patient Room 1, housing the machines used for monitoring and post-treatment care.",
+    km: "តំបន់ឧបករណ៍បន្ទប់អ្នកជំងឺ ១ ជាកន្លែងដាក់ម៉ាស៊ីនសម្រាប់តាមដាន និងថែទាំក្រោយព្យាបាល។",
+  },
+  patientRoom2: {
+    vi: "Phòng bệnh nhân 2 giữ tiêu chuẩn vệ sinh và tiện nghi, tạo cảm giác an tâm cho người bệnh và người nhà.",
+    en: "Patient Room 2 maintains hygiene and comfort standards, giving patients and families peace of mind.",
+    km: "បន្ទប់អ្នកជំងឺ ២ រក្សាស្តង់ដារអនាម័យ និងភាពងាយស្រួល បង្កើតអារម្មណ៍ជឿជាក់ដល់អ្នកជំងឺ និងក្រុមគ្រួសារ។",
+  },
+  insidePatientRoom2: {
+    vi: "Bên trong phòng bệnh nhân 2 — không gian nghỉ ngơi yên tĩnh, được trang bị đầy đủ cho quá trình theo dõi sau khám.",
+    en: "Inside Patient Room 2 — a quiet resting space, fully equipped for post-examination monitoring.",
+    km: "ខាងក្នុងបន្ទប់អ្នកជំងឺ ២ — កន្លែងសម្រាកស្ងប់ស្ងាត់ បំពាក់ពេញលេញសម្រាប់ការតាមដានក្រោយពិនិត្យ។",
+  },
+  restroomFloor3: {
+    vi: "Nhà vệ sinh tầng 3 được giữ sạch sẽ, đảm bảo tiêu chuẩn vệ sinh cho người bệnh và người nhà.",
+    en: "The third-floor restroom is kept clean to meet hygiene standards for patients and families.",
+    km: "បន្ទប់ទឹកជាន់ទី៣ ត្រូវបានរក្សាស្អាត ធានាស្តង់ដារអនាម័យសម្រាប់អ្នកជំងឺ និងក្រុមគ្រួសារ។",
+  },
+  patientRoom3: {
+    vi: "Phòng bệnh nhân 3 được bố trí thoáng đãng, thuận tiện cho việc chăm sóc và nghỉ ngơi của người bệnh.",
+    en: "Patient Room 3 is arranged airily, convenient for patient care and rest.",
+    km: "បន្ទប់អ្នកជំងឺ ៣ រៀបចំស្រឡះល្អ ងាយស្រួលសម្រាប់ការថែទាំ និងការសម្រាករបស់អ្នកជំងឺ។",
+  },
+  insidePatientRoom3: {
+    vi: "Bên trong phòng bệnh nhân 3 với không gian được sắp xếp khoa học, đảm bảo sự thoải mái trong suốt thời gian lưu trú.",
+    en: "Inside Patient Room 3, with a thoughtfully arranged space that keeps patients comfortable throughout their stay.",
+    km: "ខាងក្នុងបន្ទប់អ្នកជំងឺ ៣ ដែលរៀបចំយ៉ាងមានរបៀប ធានាភាពស្រួលពេញមួយរយៈពេលសម្រាកព្យាបាល។",
+  },
+  checkinDeskFloor3: {
+    vi: "Quầy check-in tầng 3 hỗ trợ tiếp nhận, xác nhận thông tin và điều phối người bệnh đến đúng phòng chức năng.",
+    en: "The third-floor check-in desk assists with registration, confirmation and directing patients to the right room.",
+    km: "បញ្ជរចុះឈ្មោះជាន់ទី៣ ជួយទទួល បញ្ជាក់ព័ត៌មាន និងដឹកនាំអ្នកជំងឺទៅបន្ទប់ត្រឹមត្រូវ។",
+  },
+  outsideLab: {
+    vi: "Khu vực trước phòng xét nghiệm, nơi tiếp nhận mẫu bệnh phẩm và hướng dẫn người bệnh chuẩn bị cho việc lấy mẫu.",
+    en: "In front of the laboratory, where samples are received and patients are guided to prepare for collection.",
+    km: "តំបន់មុខមន្ទីរពិសោធន៍ ជាកន្លែងទទួលគំរូ និងណែនាំអ្នកជំងឺរៀបចំខ្លួនសម្រាប់ការយកគំរូ។",
+  },
+  insideLab: {
+    vi: "Bên trong phòng xét nghiệm — khu vực lấy mẫu máu và bệnh phẩm, được tổ chức theo quy trình an toàn sinh học.",
+    en: "Inside the laboratory — the blood and specimen collection area, organised to biosafety procedures.",
+    km: "ខាងក្នុងមន្ទីរពិសោធន៍ — តំបន់យកឈាម និងគំរូ រៀបចំតាមនីតិវិធីសុវត្ថិភាពជីវសាស្ត្រ។",
+  },
+  labEquipment: {
+    vi: "Khu vực thiết bị xét nghiệm với các máy phân tích hiện đại, phục vụ việc xử lý và trả kết quả chính xác.",
+    en: "The laboratory equipment area, with modern analysers that process samples and deliver accurate results.",
+    km: "តំបន់ឧបករណ៍មន្ទីរពិសោធន៍ មានម៉ាស៊ីនវិភាគទំនើប សម្រាប់វិភាគ និងផ្តល់លទ្ធផលយ៉ាងជាក់លាក់។",
+  },
+  // --- Tầng 4 ---
+  elevatorFloor4: {
+    vi: "Thang máy tầng 4 kết nối khu vực lưu trú và điều trị, giúp việc di chuyển của người bệnh thuận tiện hơn.",
+    en: "The fourth-floor elevator connects the inpatient and treatment areas, making patient movement easier.",
+    km: "ជណ្តើរយន្តជាន់ទី៤ ភ្ជាប់តំបន់សម្រាកព្យាបាល និងព្យាបាល ជួយឱ្យអ្នកជំងឺធ្វើដំណើរកាន់តែងាយស្រួល។",
+  },
+  lobbyFloor4: {
+    vi: "Sảnh tầng 4 là khu vực đón tiếp người bệnh lưu trú, có không gian chờ và lối đi rộng rãi.",
+    en: "The fourth-floor lobby welcomes inpatients, with a waiting space and wide walkways.",
+    km: "សាលជាន់ទី៤ ទទួលអ្នកជំងឺសម្រាកព្យាបាល មានកន្លែងរង់ចាំ និងច្រកដើរធំទូលាយ។",
+  },
+  lobbyFloor4B: {
+    vi: "Sảnh tầng 4 (góc 2) nhìn về khu vực phòng bệnh và nhà vệ sinh, thuận tiện cho việc di chuyển nội bộ.",
+    en: "The fourth-floor lobby (view 2) looks toward the patient rooms and restroom, convenient for internal movement.",
+    km: "សាលជាន់ទី៤ (ទិដ្ឋភាព២) មើលទៅបន្ទប់អ្នកជំងឺ និងបន្ទប់ទឹក ងាយស្រួលសម្រាប់ការធ្វើដំណើរក្នុងជាន់។",
+  },
+  restroomFloor4: {
+    vi: "Nhà vệ sinh tầng 4 được giữ vệ sinh thường xuyên, phục vụ nhu cầu của người bệnh và người nhà.",
+    en: "The fourth-floor restroom is cleaned regularly for patients and families.",
+    km: "បន្ទប់ទឹកជាន់ទី៤ ត្រូវបានសម្អាតជាប្រចាំ បម្រើតម្រូវការអ្នកជំងឺ និងក្រុមគ្រួសារ។",
+  },
+  outsidePatientRoom4: {
+    vi: "Khu vực trước phòng bệnh nhân tầng 4, nơi người nhà có thể chờ và trao đổi với nhân viên y tế.",
+    en: "Outside the fourth-floor patient room, where family members can wait and talk with medical staff.",
+    km: "តំបន់មុខបន្ទប់អ្នកជំងឺជាន់ទី៤ ដែលក្រុមគ្រួសារអាចរង់ចាំ និងពិភាក្សាជាមួយបុគ្គលិកពេទ្យ។",
+  },
+  insidePatientRoom4: {
+    vi: "Bên trong phòng bệnh nhân tầng 4 với không gian riêng tư, đảm bảo điều kiện nghỉ ngơi và theo dõi.",
+    en: "Inside the fourth-floor patient room, with private space for rest and monitoring.",
+    km: "ខាងក្នុងបន្ទប់អ្នកជំងឺជាន់ទី៤ មានកន្លែងឯកជន ធានាលក្ខខណ្ឌសម្រាក និងតាមដាន។",
+  },
+  // --- Tầng B1 ---
+  elevatorB1: {
+    vi: "Thang máy B1 đưa quý khách xuống khu khám và điều trị chuyên sâu của bệnh viện.",
+    en: "The B1 elevator takes you down to the hospital's specialised examination and treatment area.",
+    km: "ជណ្តើរយន្ត B1 នាំលោកអ្នកចុះទៅកាន់តំបន់ពិនិត្យ និងព្យាបាលឯកទេសរបស់មន្ទីរពេទ្យ។",
+  },
+  lobbyB1: {
+    vi: "Sảnh B1 là khu vực trung tâm của tầng hầm, kết nối các phòng khám chuyên khoa và phòng chẩn đoán.",
+    en: "The B1 lobby is the basement's central area, connecting the specialty clinics and the diagnostic room.",
+    km: "សាល B1 ជាតំបន់កណ្តាលនៃជាន់ក្រោម ភ្ជាប់បន្ទប់ពិនិត្យឯកទេស និងបន្ទប់រោគវិនិច្ឆ័យ។",
+  },
+  lobbyB1B: {
+    vi: "Sảnh B1 (góc 2) nhìn về các phòng khám và khu vực tiểu phẫu, có biển chỉ dẫn rõ ràng.",
+    en: "The B1 lobby (view 2) looks toward the clinics and minor surgery area, with clear signage.",
+    km: "សាល B1 (ទិដ្ឋភាព២) មើលទៅបន្ទប់ពិនិត្យ និងតំបន់វះកាត់តូច មានស្លាកណែនាំច្បាស់លាស់។",
+  },
+  examRoom1: {
+    vi: "Bên trong phòng khám 1, nơi bác sĩ thăm khám, kiểm tra thị lực và tư vấn hướng điều trị cho người bệnh.",
+    en: "Inside Exam Room 1, where doctors examine, test vision and advise on treatment.",
+    km: "ខាងក្នុងបន្ទប់ពិនិត្យ ១ ដែលគ្រូពេទ្យពិនិត្យ វាស់កម្រិតភ្នែក និងផ្តល់ប្រឹក្សាការព្យាបាល។",
+  },
+  examRoom1Equipment: {
+    vi: "Khu vực thiết bị phòng khám 1 với các máy đo khúc xạ, đo nhãn áp và thiết bị hỗ trợ khám mắt.",
+    en: "Exam Room 1's equipment area, with refractors, tonometers and other eye examination devices.",
+    km: "តំបន់ឧបករណ៍បន្ទប់ពិនិត្យ ១ មានម៉ាស៊ីនវាស់កម្រិតភ្នែក វាស់សម្ពាធភ្នែក និងឧបករណ៍ពិនិត្យផ្សេងៗ។",
+  },
+  examRoom2: {
+    vi: "Bên trong phòng khám 2 được trang bị đầy đủ phương tiện để bác sĩ thăm khám và tư vấn.",
+    en: "Inside Exam Room 2, fully equipped for doctors to examine and consult.",
+    km: "ខាងក្នុងបន្ទប់ពិនិត្យ ២ បំពាក់ឧបករណ៍គ្រប់គ្រាន់សម្រាប់គ្រូពេទ្យពិនិត្យ និងផ្តល់ប្រឹក្សា។",
+  },
+  examRoom2Equipment: {
+    vi: "Khu vực thiết bị phòng khám 2, phục vụ các bước kiểm tra thị lực và chẩn đoán chuyên sâu.",
+    en: "Exam Room 2's equipment area, supporting vision tests and in-depth diagnosis.",
+    km: "តំបន់ឧបករណ៍បន្ទប់ពិនិត្យ ២ បម្រើការវាស់កម្រិតភ្នែក និងការធ្វើរោគវិនិច្ឆ័យស៊ីជម្រៅ។",
+  },
+  outsideRefraction: {
+    vi: "Khu vực trước phòng khúc xạ, nơi quý khách được hướng dẫn chuẩn bị cho bước đo khúc xạ.",
+    en: "In front of the refraction room, where you are guided to prepare for refraction measurement.",
+    km: "តំបន់មុខបន្ទប់វាស់កម្រិតភ្នែក ដែលលោកអ្នកត្រូវបានណែនាំឱ្យរៀបចំសម្រាប់ការវាស់កម្រិតភ្នែក។",
+  },
+  refractionRoom1: {
+    vi: "Bên trong phòng khúc xạ 1, nơi thực hiện đo khúc xạ, thử kính và xác định độ kính phù hợp.",
+    en: "Inside Refraction Room 1, where refraction is measured, trial lenses are tested and the right prescription is determined.",
+    km: "ខាងក្នុងបន្ទប់វាស់កម្រិតភ្នែក ១ ដែលធ្វើការវាស់កម្រិតភ្នែក សាកល្បងកញ្ចក់ និងកំណត់កម្រិតវ៉ែនតាត្រឹមត្រូវ។",
+  },
+  refractionRoom1Equipment: {
+    vi: "Khu vực thiết bị phòng khúc xạ 1 với máy khúc xạ tự động, máy đo kính và bảng thị lực.",
+    en: "Refraction Room 1's equipment area, with an auto-refractor, lensmeter and vision chart.",
+    km: "តំបន់ឧបករណ៍បន្ទប់វាស់កម្រិតភ្នែក ១ មានម៉ាស៊ីនវាស់ស្វ័យប្រវត្តិ ម៉ាស៊ីនវាស់កញ្ចក់ និងតារាងវាស់ភ្នែក។",
+  },
+  refractionRoom2: {
+    vi: "Bên trong phòng khúc xạ 2 với quy trình đo và thử kính tương tự, giúp giảm thời gian chờ cho người bệnh.",
+    en: "Inside Refraction Room 2, following the same measuring and trial-lens process to reduce waiting times.",
+    km: "ខាងក្នុងបន្ទប់វាស់កម្រិតភ្នែក ២ មាននីតិវិធីវាស់ និងសាកល្បងកញ្ចក់ដូចគ្នា ជួយកាត់បន្ថយពេលរង់ចាំ។",
+  },
+  refractionRoom2Equipment: {
+    vi: "Khu vực thiết bị phòng khúc xạ 2, đặt các máy đo phục vụ kiểm tra khúc xạ và thử kính.",
+    en: "Refraction Room 2's equipment area, housing the devices used for refraction tests and trial lenses.",
+    km: "តំបន់ឧបករណ៍បន្ទប់វាស់កម្រិតភ្នែក ២ មានម៉ាស៊ីនសម្រាប់វាស់កម្រិតភ្នែក និងសាកល្បងកញ្ចក់។",
+  },
+  restroomB1: {
+    vi: "Nhà vệ sinh B1 phục vụ người bệnh và người nhà trong khu vực khám chuyên khoa, được giữ vệ sinh thường xuyên.",
+    en: "The B1 restroom serves patients and families in the specialty area and is cleaned regularly.",
+    km: "បន្ទប់ទឹក B1 បម្រើអ្នកជំងឺ និងក្រុមគ្រួសារក្នុងតំបន់ពិនិត្យឯកទេស ត្រូវបានសម្អាតជាប្រចាំ។",
+  },
+  outsideImaging: {
+    vi: "Khu vực trước phòng chẩn đoán, nơi tiếp nhận người bệnh và hướng dẫn chuẩn bị trước khi chụp hình ảnh.",
+    en: "In front of the diagnostic room, where patients are received and guided before imaging.",
+    km: "តំបន់មុខបន្ទប់រោគវិនិច្ឆ័យ ទទួលអ្នកជំងឺ និងណែនាំការរៀបចំមុនពេលថតរូបភាព។",
+  },
+  imagingRoom: {
+    vi: "Bên trong phòng chẩn đoán, thực hiện các kỹ thuật chẩn đoán hình ảnh phục vụ chẩn đoán bệnh lý mắt.",
+    en: "Inside the diagnostic room, where imaging techniques are performed to support eye disease diagnosis.",
+    km: "ខាងក្នុងបន្ទប់រោគវិនិច្ឆ័យ ធ្វើបច្ចេកទេសថតរូបភាព ដើម្បីគាំទ្រការធ្វើរោគវិនិច្ឆ័យជំងឺភ្នែក។",
+  },
+  imagingEquipment1: {
+    vi: "Thiết bị chẩn đoán 1 phục vụ chụp và phân tích hình ảnh chuyên sâu, hỗ trợ bác sĩ đánh giá tình trạng mắt.",
+    en: "Diagnostic Equipment 1 handles in-depth imaging and analysis, helping doctors assess eye conditions.",
+    km: "ឧបករណ៍រោគវិនិច្ឆ័យ ១ បម្រើការថត និងវិភាគរូបភាពស៊ីជម្រៅ ជួយគ្រូពេទ្យវាយតម្លៃស្ថានភាពភ្នែក។",
+  },
+  imagingEquipment2: {
+    vi: "Thiết bị chẩn đoán 2 với hệ thống laser và khe đèn, hỗ trợ chẩn đoán và điều trị chính xác.",
+    en: "Diagnostic Equipment 2, with a laser and slit-lamp system supporting precise diagnosis and treatment.",
+    km: "ឧបករណ៍រោគវិនិច្ឆ័យ ២ មានប្រព័ន្ធឡាស៊ែរ និងចន្លោះពន្លឺ គាំទ្រការធ្វើរោគវិនិច្ឆ័យ និងព្យាបាលយ៉ាងជាក់លាក់។",
+  },
+  imagingEquipment3: {
+    vi: "Thiết bị chẩn đoán 3 — máy phân tích bề mặt giác mạc, giúp đánh giá chi tiết cấu trúc phía trước nhãn cầu.",
+    en: "Diagnostic Equipment 3 — a corneal topography unit that details the structures at the front of the eye.",
+    km: "ឧបករណ៍រោគវិនិច្ឆ័យ ៣ — ម៉ាស៊ីនវិភាគផ្ទៃកញ្ចក់ភ្នែក ជួយវាយតម្លៃលម្អិតរចនាសម្ព័ន្ធផ្នែកមុខភ្នែក។",
+  },
+  imagingEquipment4: {
+    vi: "Thiết bị chẩn đoán 4 — hệ thống chụp cắt lớp quang học võng mạc, cho hình ảnh chi tiết của mô võng mạc.",
+    en: "Diagnostic Equipment 4 — an optical coherence tomography system providing detailed images of the retina.",
+    km: "ឧបករណ៍រោគវិនិច្ឆ័យ ៤ — ប្រព័ន្ធថតស្រទាប់អុបទិករបស់រីទីណា ផ្តល់រូបភាពលម្អិតនៃជាលិការីទីណា។",
+  },
+  imagingEquipment5: {
+    vi: "Thiết bị chẩn đoán 5 — máy khám đáy mắt, giúp bác sĩ quan sát trực tiếp võng mạc và mạch máu.",
+    en: "Diagnostic Equipment 5 — a fundus examination unit that lets doctors view the retina and vessels directly.",
+    km: "ឧបករណ៍រោគវិនិច្ឆ័យ ៥ — ម៉ាស៊ីនពិនិត្យបាតភ្នែក ជួយគ្រូពេទ្យមើលរីទីណា និងសរសៃឈាមដោយផ្ទាល់។",
+  },
+  outsideMinorSurgery: {
+    vi: "Khu vực trước phòng tiểu phẫu, nơi người bệnh được chuẩn bị và dặn dò trước khi thực hiện tiểu phẫu.",
+    en: "In front of the minor surgery room, where patients are prepared and briefed before the procedure.",
+    km: "តំបន់មុខបន្ទប់វះកាត់តូច ដែលអ្នកជំងឺត្រូវបានរៀបចំ និងណែនាំមុនពេលវះកាត់។",
+  },
+  minorSurgeryRoom: {
+    vi: "Bên trong phòng tiểu phẫu được vô trùng, thực hiện các thủ thuật mắt nhỏ với đầy đủ trang thiết bị.",
+    en: "Inside the sterile minor surgery room, where small eye procedures are performed with full equipment.",
+    km: "ខាងក្នុងបន្ទប់វះកាត់តូចដែលស្តេរីល ធ្វើនីតិវិធីភ្នែកតូចៗ ជាមួយឧបករណ៍ពេញលេញ។",
+  },
+  minorSurgeryEquipment: {
+    vi: "Khu vực thiết bị tiểu phẫu gồm đèn mổ, máy hơi và các dụng cụ chuyên dụng cho thủ thuật.",
+    en: "The minor surgery equipment area, including surgical lights, air units and specialised instruments.",
+    km: "តំបន់ឧបករណ៍វះកាត់តូច មានពន្លឺវះកាត់ ម៉ាស៊ីនខ្យល់ និងឧបករណ៍ជំនាញសម្រាប់នីតិវិធី។",
+  },
+  // --- Tầng B2 + mặt tiền ---
+  elevatorB2: {
+    vi: "Thang máy B2 nối khu khám chuyên sâu với khu vực tầng hầm, hoàn tất chuỗi di chuyển trong bệnh viện.",
+    en: "The B2 elevator links the specialised examination area with the basement, completing the hospital's circulation.",
+    km: "ជណ្តើរយន្ត B2 ភ្ជាប់តំបន់ពិនិត្យឯកទេសជាមួយជាន់ក្រោម បញ្ចប់ការធ្វើដំណើរក្នុងមន្ទីរពេទ្យ។",
+  },
+  outsideB2: {
+    vi: "Khu vực bên ngoài B2, nơi quý khách có thể quan sát lối vào và không gian xung quanh bệnh viện.",
+    en: "The outdoor B2 area, where you can see the entrance and the surroundings of the hospital.",
+    km: "តំបន់ខាងក្រៅ B2 ដែលលោកអ្នកអាចមើលច្រកចូល និងបរិវេណជុំវិញមន្ទីរពេទ្យ។",
+  },
+  outsideB2B: {
+    vi: "Khu vực bên ngoài B2 (góc 2) nhìn về mặt tiền bệnh viện, khép lại hành trình tham quan 360°.",
+    en: "The outdoor B2 area (view 2) looks toward the hospital façade, closing the 360° tour.",
+    km: "តំបន់ខាងក្រៅ B2 (ទិដ្ឋភាព២) មើលទៅមុខមន្ទីរពេទ្យ បញ្ចប់ដំណើរទស្សនា 360°។",
+  },
+};
+
+/**
  * Mô tả TỪNG MÁY đặt trên ảnh 360 — rê chuột vào chấm là hiện card ngay tại máy
  * (giống tour Sóc Trăng). Nội dung lấy từ tài liệu bệnh viện gửi (Google Doc).
  * Toạ độ đọc bằng lưới độ trên ảnh overview của từng panorama.
@@ -871,9 +1180,20 @@ const SCENE_EXITS: Record<SceneId, SceneExit[]> = {
   ],
 };
 
-function navNote(label: Record<Locale, string>): Record<Locale, string> {
+function navNote(
+  sceneId: SceneId,
+  label: Record<Locale, string>,
+): Record<Locale, string> {
   /** Phòng khi label thiếu (sceneId lạ từ dữ liệu canh tay) — không để nổ cả tour. */
   const safe = label ?? { vi: "", en: "", km: "" };
+  /**
+   * Điểm chạm chuyển cảnh hiển thị phụ đề mô tả cảnh ĐÍCH (giống tour Sóc Trăng).
+   * Cảnh không có caption riêng thì rơi về câu điều hướng ngắn.
+   */
+  const caption = TOUR_SCENE_CAPTIONS[sceneId];
+  if (caption) {
+    return caption;
+  }
   return {
     vi: `Đi tới: ${safe.vi}`,
     en: `Go to: ${safe.en}`,
@@ -890,7 +1210,7 @@ function buildSceneHotspots(): Partial<Record<SceneId, Hotspot[]>> {
       pitch: `${exit.pitch.toFixed(2)}deg`,
       targetSceneId: exit.to,
       label: TOUR_SCENE_LABELS[exit.to],
-      note: navNote(TOUR_SCENE_LABELS[exit.to]),
+      note: navNote(exit.to as SceneId, TOUR_SCENE_LABELS[exit.to]),
     }));
   }
   return result;
@@ -1332,7 +1652,7 @@ export default function ExperienceImmersiveOutdoor({
           yaw: `${((index * 360) / Math.max(1, count)).toFixed(2)}deg`,
           pitch: "-8.00deg",
           label,
-          note: navNote(label),
+          note: navNote(to as SceneId, label),
           targetSceneId: to,
         } as Hotspot);
       const saved = coordOverrides[`${sceneId}|${to}`];
