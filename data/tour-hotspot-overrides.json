@@ -22,7 +22,7 @@
     ],
     "opticalEquipment": [
       "porch",
-      "outdoor"
+      "insideOpticalDesk"
     ],
     "outsideMainLobby": [
       "checkinDesk",
@@ -1202,5 +1202,13 @@
   "outsideOpticalDesk|outsideMainLobby": {
     "yaw": 24.41,
     "pitch": -1.28
+  },
+  "opticalEquipment|insideOpticalDesk": {
+    "yaw": 257.6,
+    "pitch": -11.24
+  },
+  "outsideB2B|outsideB2": {
+    "yaw": 2.58,
+    "pitch": 1.73
   }
 }
